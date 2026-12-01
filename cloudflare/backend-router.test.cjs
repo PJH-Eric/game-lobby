@@ -133,6 +133,34 @@ test('Bomb Squad keeps its Oracle and Cloudflare endpoints in the normal build',
   assert.deepEqual(siteEndpoints('bomb-squad').map(endpoint => endpoint.id), ['oracle', 'cloudflare']);
 });
 
+test('Render remains primary when the cold connection opens after 20 seconds', async () => {
+  const endpoints = siteEndpoints('fruit-link');
+  const seen = [];
+  const route = createBackendRouter({
+    endpoints,
+    probe: async endpoint => {
+      seen.push(endpoint.id);
+      return endpoint.id === 'cloudflare' || endpoint.timeoutMs >= 20000;
+    }
+  });
+  assert.equal(await route.select(), 'https://fruit-link-sg.onrender.com');
+  assert.deepEqual(seen, ['render']);
+});
+
+test('an unavailable Render still falls back when Cloudflare takes six seconds', async () => {
+  const endpoints = siteEndpoints('fruit-link');
+  const seen = [];
+  const route = createBackendRouter({
+    endpoints,
+    probe: async endpoint => {
+      seen.push(endpoint.id);
+      return endpoint.id === 'cloudflare' && endpoint.timeoutMs >= 6000;
+    }
+  });
+  assert.equal(await route.select(), 'https://fruit-link-backup.eric-games.workers.dev');
+  assert.deepEqual(seen, ['render', 'cloudflare']);
+});
+
 test('a bookmarked room restores its backend after a refresh and is forgotten on leave', () => {
   const storage = new Map();
   let pin;
