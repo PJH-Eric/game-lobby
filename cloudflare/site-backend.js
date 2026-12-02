@@ -22,6 +22,7 @@
     'snake-3d': ['snake-3d-server', '/ws'],
     'bomb-squad': [null, '/ws'],
     'curling-duel': ['ice-duel-server', '/', 'curling-duel'],
+    'train-track': ['train-track-sg', '/ws'],
     'ultimate-code': ['ultimate-code-sg', '/ws']
   };
 
