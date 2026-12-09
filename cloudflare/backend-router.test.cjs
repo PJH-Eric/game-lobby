@@ -135,12 +135,6 @@ test('點點花園使用 Render（dot-garden）與 Cloudflare 備援，路徑為
   assert.ok(endpoints.every(endpoint => endpoint.websocketPath === '/socket.io/?EIO=4&transport=websocket'));
 });
 
-test('小火車鋪軌道使用 Render（train-track-sg）與 Cloudflare 備援，路徑 /ws', () => {
-  const endpoints = siteEndpoints('train-track');
-  assert.deepEqual(endpoints.map(endpoint => endpoint.url), ['https://train-track-sg.onrender.com', 'https://train-track-backup.eric-games.workers.dev']);
-  assert.ok(endpoints.every(endpoint => endpoint.websocketPath === '/ws'));
-});
-
 test('Bomb Squad keeps its Oracle and Cloudflare endpoints in the normal build', () => {
   assert.deepEqual(siteEndpoints('bomb-squad').map(endpoint => endpoint.id), ['oracle', 'cloudflare']);
 });

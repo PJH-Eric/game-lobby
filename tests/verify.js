@@ -19,19 +19,13 @@ const configPath = path.join(root, 'config', 'games.json');
 const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
 
 assert.equal(config.version, 1);
-assert.equal(config.games.length, 23);
+assert.equal(config.games.length, 21);
 const dotGarden = config.games.find((game) => game.id === 'dot-garden');
 assert.ok(dotGarden, '清單要包含點點花園');
 assert.equal(dotGarden.launchUrl, 'https://pjh-eric.github.io/dot-garden/');
 assert.equal(dotGarden.icon, 'garden');
 assert.equal(dotGarden.category, 'brain');
 assert.ok(!dotGarden.modes.some((mode) => /電腦|AI/.test(mode)), '點點花園沒有電腦對手');
-const trainTrack = config.games.find((game) => game.id === 'train-track');
-assert.ok(trainTrack, '清單要包含小火車鋪軌道');
-assert.equal(trainTrack.launchUrl, 'https://pjh-eric.github.io/train-track/');
-assert.equal(trainTrack.icon, 'tracks');
-assert.equal(trainTrack.category, 'brain');
-assert.ok(!trainTrack.modes.some((mode) => /電腦|AI/.test(mode)), '小火車鋪軌道沒有電腦對手');
 assert.ok(!config.games.some((game) => game.id === 'ultimate-code'), '大廳不列出終極密碼');
 const mergeZoo = config.games.find((game) => game.id === 'merge-zoo');
 assert.ok(mergeZoo, '清單要包含合成動物園');
@@ -224,9 +218,9 @@ const allowedTags = new Set(['記憶', '邏輯', '數字', '消除', '畫畫', '
 /* 線上固定只能兩個人的遊戲（各遊戲 repo 的規劃書／README 寫明 2 人）寫「線上雙人」，其餘寫「線上多人」 */
 const twoPlayerOnly = new Set(['flip-match', 'stair-kids', 'pool-duel', 'reversi', 'curling-duel']);
 /* 純單機遊戲（沒有線上、電腦對手與觀戰） */
-const soloOnly = new Set(['domino-push', 'pipe-connect', 'merge-zoo', 'rail-dispatch']);
+const soloOnly = new Set(['domino-push', 'pipe-connect', 'merge-zoo']);
 const kidsGames = new Set(['fruit-link', 'stair-kids', 'bomb-squad',
-  'pool-duel', 'reversi', 'amaze-go', 'maze-roll', 'house-stack', 'snake-3d', 'domino-push', 'guess-ab', 'angel-strategy', 'pipe-connect', 'merge-zoo', 'schulte-table', 'rail-dispatch', 'train-track', 'dot-garden']);
+  'pool-duel', 'reversi', 'amaze-go', 'maze-roll', 'house-stack', 'snake-3d', 'domino-push', 'guess-ab', 'angel-strategy', 'pipe-connect', 'merge-zoo', 'schulte-table', 'dot-garden']);
 const featureTags = ['幼幼班', '單機', '電腦對戰', '三段 AI', '線上雙人', '線上多人', '觀戰'];
 const tagTranslations = {
   記憶: 'Memory', 邏輯: 'Logic', 數字: 'Numbers', 消除: 'Matching', 畫畫: 'Drawing', 派對: 'Party',
@@ -240,7 +234,7 @@ for (const game of config.games) {
   assert.equal(game.tags.includes('線上多人'), game.id !== 'sudoku' && !twoPlayerOnly.has(game.id) && !soloOnly.has(game.id), `${game.id} 的多人標籤要符合實際模式`);
   assert.equal(game.tags.includes('幼幼班'), kidsGames.has(game.id), `${game.id} 的幼幼班標籤要符合實際難度`);
   assert.ok(game.tags.includes('單機'), `${game.id} 要標示單機模式`);
-  assert.equal(game.tags.includes('電腦對戰'), !['sudoku', 'fruit-link', 'draw-guess', 'curling-duel', 'guess-ab', 'angel-strategy', 'schulte-table', 'train-track', 'dot-garden'].includes(game.id) && !soloOnly.has(game.id), `${game.id} 的電腦對戰標籤要符合實際功能`);
+  assert.equal(game.tags.includes('電腦對戰'), !['sudoku', 'fruit-link', 'draw-guess', 'curling-duel', 'guess-ab', 'angel-strategy', 'schulte-table', 'dot-garden'].includes(game.id) && !soloOnly.has(game.id), `${game.id} 的電腦對戰標籤要符合實際功能`);
   assert.equal(game.tags.includes('觀戰'), game.id !== 'flip-match' && !soloOnly.has(game.id), `${game.id} 的觀戰標籤要符合實際功能`);
   const gameplayTags = game.tags.filter((tag) => !featureTags.includes(tag));
   assert.equal(gameplayTags.length, 2, `${game.id} 的玩法特色標籤數量要符合分類`);
