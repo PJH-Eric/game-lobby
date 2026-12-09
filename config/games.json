@@ -1684,6 +1684,81 @@
       },
       "iconUrl": "https://pjh-eric.github.io/train-track/favicon-96.png",
       "imageUrl": "https://pjh-eric.github.io/train-track/assets/images/cover.webp"
+    },
+    {
+      "id": "dot-garden",
+      "publishedAt": "2026-12-09",
+      "title": "點點花園",
+      "eyebrow": "連點解謎",
+      "description": "四種連點解謎一次玩：花徑相連、點點消消、一筆繞園、點點成畫；五段難度 875 關、每日挑戰，也能和朋友線上同題競速。",
+      "icon": "garden",
+      "accent": "mint",
+      "category": "brain",
+      "tags": [
+        "邏輯",
+        "闖關",
+        "幼幼班",
+        "單機",
+        "線上多人",
+        "觀戰"
+      ],
+      "modes": [
+        "關卡挑戰",
+        "每日挑戰",
+        "線上競速",
+        "觀戰"
+      ],
+      "controls": "拖曳連線、點擊消除，依各玩法規則解開盤面",
+      "launchUrl": "https://pjh-eric.github.io/dot-garden/",
+      "localPort": 3110,
+      "projectFolder": "dot-garden",
+      "badge": "連點",
+      "i18n": {
+        "en": {
+          "title": "Dot Garden",
+          "eyebrow": "Dot Puzzles",
+          "description": "Four dot-connecting puzzles in one: Flow Paths, Dot Match, One-Stroke Garden and Dot Art. 875 levels across five tiers, a daily challenge, and online same-puzzle races with friends.",
+          "tags": [
+            "Logic",
+            "Levels",
+            "Little Kids",
+            "Solo",
+            "Online Multiplayer",
+            "Spectate"
+          ],
+          "modes": [
+            "Level Challenge",
+            "Daily Challenge",
+            "Online Race",
+            "Spectate"
+          ],
+          "controls": "Drag to connect and tap to clear, following each puzzle’s rules",
+          "badge": "Dot Link"
+        },
+        "zh-Hans": {
+          "title": "点点花园",
+          "eyebrow": "连点解谜",
+          "description": "四种连点解谜一次玩：花径相连、点点消消、一笔绕园、点点成画；五段难度 875 关、每日挑战，也能和朋友线上同题竞速。",
+          "tags": [
+            "逻辑",
+            "闯关",
+            "幼幼班",
+            "单机",
+            "线上多人",
+            "观战"
+          ],
+          "modes": [
+            "关卡挑战",
+            "每日挑战",
+            "线上竞速",
+            "观战"
+          ],
+          "controls": "拖动连线、点击消除，依各玩法规则解开盘面",
+          "badge": "连点"
+        }
+      },
+      "iconUrl": "https://pjh-eric.github.io/dot-garden/favicon-96.png",
+      "imageUrl": "https://pjh-eric.github.io/dot-garden/assets/images/cover.webp"
     }
   ],
   "i18n": {
