@@ -17,6 +17,8 @@ for (const game of games) {
     if (game.id === 'snake-3d') continue;
     const expected = fs.readFileSync(path.join(__dirname, 'seo', source), 'utf8');
     const target = path.join(repo, dest);
+    // 沒有 public/ 的專案（Vite 建置等）不使用這套注入流程。
+    if (!fs.existsSync(path.join(repo, 'public', 'index.html'))) continue;
     if (process.argv.includes('--write')) fs.writeFileSync(target, expected, 'utf8');
     else if (!fs.existsSync(target) || norm(fs.readFileSync(target, 'utf8')) !== norm(expected)) {
       console.error('共用檔案不同步：' + game.id + '/' + dest);
