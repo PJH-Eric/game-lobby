@@ -1549,7 +1549,7 @@
       "publishedAt": "2026-12-09",
       "title": "點點花園",
       "eyebrow": "連點解謎",
-      "description": "四種連點解謎一次玩：花徑相連、點點消消、一筆繞園、點點成畫；五段難度 875 關、每日挑戰，也能和朋友線上同題競速。",
+      "description": "四種連點解謎一次玩：花徑相連、點點消消、一筆繞園、點點成畫；每種都有闖關、單機隨機（分難度）、每日挑戰，也能和朋友線上同題競速。",
       "icon": "garden",
       "accent": "mint",
       "category": "brain",
@@ -1563,6 +1563,7 @@
       ],
       "modes": [
         "關卡挑戰",
+        "單機隨機",
         "每日挑戰",
         "線上競速",
         "觀戰"
@@ -1576,7 +1577,7 @@
         "en": {
           "title": "Dot Garden",
           "eyebrow": "Dot Puzzles",
-          "description": "Four dot-connecting puzzles in one: Flow Paths, Dot Match, One-Stroke Garden and Dot Art. 875 levels across five tiers, a daily challenge, and online same-puzzle races with friends.",
+          "description": "Four dot-connecting puzzles in one: Flow Paths, Dot Match, One-Stroke Garden and Dot Art. Each has levels, solo random by difficulty and a daily challenge, plus online same-puzzle races with friends.",
           "tags": [
             "Logic",
             "Levels",
@@ -1587,6 +1588,7 @@
           ],
           "modes": [
             "Level Challenge",
+            "Solo Random",
             "Daily Challenge",
             "Online Race",
             "Spectate"
@@ -1597,7 +1599,7 @@
         "zh-Hans": {
           "title": "点点花园",
           "eyebrow": "连点解谜",
-          "description": "四种连点解谜一次玩：花径相连、点点消消、一笔绕园、点点成画；五段难度 875 关、每日挑战，也能和朋友线上同题竞速。",
+          "description": "四种连点解谜一次玩：花径相连、点点消消、一笔绕园、点点成画；每种都有闯关、单机随机（分难度）、每日挑战，也能和朋友线上同题竞速。",
           "tags": [
             "逻辑",
             "闯关",
@@ -1608,8 +1610,9 @@
           ],
           "modes": [
             "关卡挑战",
+            "单机随机",
             "每日挑战",
-            "线上竞速",
+            "在线竞速",
             "观战"
           ],
           "controls": "拖动连线、点击消除，依各玩法规则解开盘面",
