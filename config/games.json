@@ -640,7 +640,7 @@
       "controls": "拖曳瞄準並設定投擲力道，投壺後按住刷冰改變軌跡",
       "launchUrl": "https://pjh-eric.github.io/curling-duel/",
       "localPort": 5173,
-      "projectFolder": "ice-duel",
+      "projectFolder": "curling-duel",
       "badge": "冰壺",
       "i18n": {
         "en": {
