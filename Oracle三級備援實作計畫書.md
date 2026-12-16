@@ -145,6 +145,8 @@ ws.send(JSON.stringify({
 
 四款後續試點依序部署至同一台東京 VM。每款都先通過本機回歸與獨立程序復原測試，再透過公開 WebSocket 建立雙人對局，強制終止該款程序，等 55 秒後驗證兩位原玩家可以回到同一房號、席位與對局。測試期間炸彈小隊持續服務。
 
+> **2026-12-16 現況**：碰碰車大亂鬥（`bumper-sumo-pilot`）已從 VM 移除，水果連連看（`fruit-link-pilot`）已停用，兩者都不再走 Oracle。下表保留當時的試點紀錄。
+
 | Oracle 試點 | GitHub 試點版本 | 重啟後核對的進度 | 該階段最低可用記憶體 |
 | --- | --- | --- | --- |
 | [你畫我猜](https://draw-guess.bomb-squad.duckdns.org/) | [`a6560db`](https://github.com/PJH-Eric/draw-guess/commit/a6560db) | 房主、作畫輪次與已確認筆畫 | 323 MiB |
