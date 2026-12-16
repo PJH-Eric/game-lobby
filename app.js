@@ -3,6 +3,7 @@
 
   const STORAGE_KEY = 'game-lobby-preferences-v1';
   const FAVORITES_KEY = 'game-lobby-favorites-v1';
+  const RETURN_KEY = 'game-lobby-return-v1';
   const state = {
     games: [],
     config: null,
@@ -15,7 +16,8 @@
     favorites: readList(FAVORITES_KEY),
     preferences: readPreferences(),
     lastFocus: null,
-    openModal: null
+    openModal: null,
+    launching: false
   };
   const categoryLabels = {
     brain: 'cat.brain',
@@ -231,6 +233,7 @@
   }
 
   function trackSelection(id, source) {
+    state.launching = true;
     window.GameAnalytics.track('select_content', {
       content_type: 'game', content_id: id, item_id: id, game_id: id, target_game_id: id,
       source_game_id: 'lobby', entry_point: source
@@ -304,7 +307,41 @@
   function setFilter(filter) {
     state.filter = filter;
     $$('.filter-chip').forEach((button) => button.classList.toggle('active', button.dataset.filter === filter));
+    revealActiveFilter();
     renderGames();
+  }
+
+  /* 手機的分類是單列橫向捲動：選中的分類要完整留在畫面內，並露出旁邊的下一項。 */
+  function revealActiveFilter() {
+    const list = $('.filter-list');
+    const chip = $('.filter-chip.active', list);
+    if (!chip || list.scrollWidth <= list.clientWidth) return;
+    list.scrollLeft = chip.offsetLeft - list.offsetLeft - (list.clientWidth - chip.offsetWidth) / 2;
+  }
+
+  /* 從大廳點進遊戲時記下篩選、搜尋、排序與捲動位置，回到大廳時還原一次（只留在同一個分頁）。 */
+  function saveReturnState() {
+    if (!state.launching) return;
+    try {
+      sessionStorage.setItem(RETURN_KEY, JSON.stringify({ filter: state.filter, query: state.query, sort: state.sort, scrollY: window.scrollY }));
+    } catch {}
+  }
+
+  function takeReturnState() {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(RETURN_KEY) || 'null');
+      sessionStorage.removeItem(RETURN_KEY);
+      return saved && typeof saved === 'object' ? saved : null;
+    } catch { return null; }
+  }
+
+  function restoreControls(saved) {
+    if (Object.prototype.hasOwnProperty.call(sortLabels, saved.sort)) state.sort = saved.sort;
+    if (typeof saved.query === 'string') { state.query = saved.query; $('#game-search').value = saved.query; }
+    if (saved.filter === 'all' || Object.prototype.hasOwnProperty.call(categoryLabels, saved.filter)) state.filter = saved.filter;
+    $$('.filter-chip').forEach((button) => button.classList.toggle('active', button.dataset.filter === state.filter));
+    syncSortControl();
+    revealActiveFilter();
   }
 
   function applyPreferences() {
@@ -460,6 +497,10 @@
       state.loadFailed = false;
       applyLobbyTitle(config);
       renderGames();
+      if (returnState) {
+        if (Number.isFinite(returnState.scrollY)) window.scrollTo({ top: returnState.scrollY, behavior: 'instant' });
+        returnState = null;
+      }
     } catch (error) {
       state.loadFailed = true;
       renderLoadError();
@@ -488,8 +529,12 @@
     } catch {}
   }
 
+  let returnState = takeReturnState();
   applyPreferences();
   setupEvents();
+  if (returnState) restoreControls(returnState);
+  window.addEventListener('pagehide', saveReturnState);
+  window.addEventListener('pageshow', (event) => { if (event.persisted) { state.launching = false; takeReturnState(); } });
   loadGamePlayCounts();
   loadGames();
 })();

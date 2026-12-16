@@ -310,3 +310,38 @@ html[data-lang="en"] .brand small { display: none; }
 @media (max-width: 360px) {
   .toolbar-tools { grid-template-columns: 1fr; }
 }
+
+/* 手機直向與短橫屏：品牌、回首頁與工具同一列，分類單列可滑，排序與搜尋同列，首屏就能看到第一款遊戲。 */
+@media (max-width: 680px), (max-height: 450px) {
+  .site-header { flex-wrap: nowrap; gap: 8px; min-height: 0; padding: 10px 0; }
+  .site-header .main-nav { order: 0; flex: 0 0 auto; margin-left: auto; }
+  .site-header .nav-link { display: none; }
+  .site-header .home-link { width: 44px; min-height: 44px; padding: 0; border-radius: 14px; }
+  .site-header .home-link span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .header-tools { margin-left: 0; }
+  .games-section { padding-top: 8px; }
+  .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .section-heading .section-kicker { display: none; }
+  .section-heading h2 { margin: 0; font-size: 22px; white-space: nowrap; }
+  .section-heading p { min-width: 0; margin: 0; overflow: hidden; font-size: 12px; text-align: right; text-overflow: ellipsis; white-space: nowrap; }
+  .toolbar { margin: 10px 0 14px; }
+  .filter-list { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: 6px; }
+  .filter-chip { flex: 0 0 auto; min-height: 44px; overflow-wrap: normal; white-space: nowrap; }
+}
+@media (max-width: 680px) {
+  .filter-list { margin-inline: -14px; padding: 0 14px 6px; scroll-padding-inline: 14px; }
+  .toolbar-tools { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); margin-top: 4px; }
+  .sort-trigger { padding-inline: 12px 8px; gap: 6px; }
+  .sort-trigger .sort-icon { display: none; }
+  .site-header .brand small { display: none; }
+  html[data-lang="en"] .support-header { font-size: 10px; letter-spacing: -.02em; }
+}
+@media (max-width: 360px) {
+  .header-tools, .site-header { gap: 6px; }
+  .section-heading p { display: none; }
+  .site-header .brand strong { font-size: 14px; letter-spacing: 0; }
+  .sort-trigger { font-size: 12px; }
+}
+@media (max-width: 340px) {
+  .site-header .brand > span:last-child { display: none; }
+}
