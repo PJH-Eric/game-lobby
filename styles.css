@@ -345,3 +345,43 @@ html[data-lang="en"] .brand small { display: none; }
 @media (max-width: 340px) {
   .site-header .brand > span:last-child { display: none; }
 }
+
+/* 短橫屏（高度不到 400px，例如 568×320）：標題與分類合併成同一列，排序只留圖示，搜尋收成可展開的按鈕；
+   卡片改成左圖右文，讓第一款的名稱與「立即遊玩」在首屏就看得到。 */
+@media (orientation: landscape) and (max-height: 400px) {
+  .app-shell { width: min(100% - 28px, 980px); }
+  .site-header { padding: 6px 0; }
+  .site-header .brand-mark { width: 36px; height: 36px; box-shadow: 0 4px 0 #efdcce; }
+  .site-header .brand-mark svg { width: 32px; height: 32px; }
+  .site-header .home-link, .site-header .settings-button { width: 40px; height: 40px; min-height: 40px; flex-basis: 40px; }
+  .games-section { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 12px; padding-top: 2px; }
+  .section-heading { grid-column: 1; display: block; }
+  .section-heading p { display: none; }
+  .section-heading h2 { margin: 0; font-size: 18px; white-space: nowrap; }
+  .toolbar { grid-column: 2; display: flex; align-items: center; gap: 8px; min-width: 0; margin: 0; }
+  .games-grid, .empty-state, .games-section > :not(.section-heading):not(.toolbar) { grid-column: 1 / -1; }
+  .games-grid { margin-top: 10px; grid-template-columns: 1fr; gap: 12px; }
+  .filter-list { flex: 1 1 auto; min-width: 0; margin: 0; padding: 0; gap: 6px; }
+  .filter-chip { min-height: 40px; padding: 0 12px; }
+  .toolbar-tools { position: relative; display: flex; flex: 0 0 auto; gap: 6px; margin: 0; }
+  .sort-box { width: 44px; }
+  .sort-trigger { justify-content: center; min-height: 44px; padding: 0; }
+  .sort-trigger .sort-icon { display: block; }
+  .sort-label, .sort-chevron { display: none; }
+  .sort-menu { left: auto; right: 0; width: 238px; transform-origin: top right; }
+  .search-box { width: 44px; min-width: 0; height: 44px; margin: 0; padding: 0 11px; cursor: pointer; }
+  .search-box svg { flex: 0 0 18px; }
+  .search-box input { width: 0; cursor: pointer; }
+  /* 點開（或已有關鍵字）時展開成輸入框，蓋在排序鈕上方 */
+  .search-box:focus-within, .search-box:has(input:not(:placeholder-shown)) {
+    position: absolute; z-index: 6; top: 0; right: 0; width: min(240px, 50vw); background: #fff; cursor: text;
+  }
+  .search-box:focus-within input, .search-box:has(input:not(:placeholder-shown)) input { width: 100%; cursor: text; }
+  .game-card { flex-direction: row; min-height: 0; }
+  .card-top { flex: 0 0 40%; align-self: stretch; aspect-ratio: auto; min-height: 150px; }
+  .card-body { min-width: 0; padding: 12px 16px 12px; }
+  .card-title { margin: 2px 0 4px; font-size: 19px; }
+  .card-description { min-height: 0; }
+  .card-tags { display: none; }
+  .card-actions { padding-top: 8px; }
+}
