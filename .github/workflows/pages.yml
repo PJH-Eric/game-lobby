@@ -33,6 +33,7 @@ jobs:
         run: npm run verify
         env:
           GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          ADSENSE_LOBBY_AD_SLOT: ${{ vars.ADSENSE_LOBBY_AD_SLOT }}
           ORACLE_PILOT_ORIGINS: >-
             {
               "guess-ab": "https://guess-ab.bomb-squad.duckdns.org",

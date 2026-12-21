@@ -385,3 +385,21 @@ html[data-lang="en"] .brand small { display: none; }
   .card-tags { display: none; }
   .card-actions { padding-top: 8px; }
 }
+
+.lobby-ad {
+  width: 100%;
+  max-width: 728px;
+  margin: 32px auto 48px;
+  text-align: center;
+}
+
+.lobby-ad-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.lobby-ad .adsbygoogle {
+  min-height: 100px;
+}

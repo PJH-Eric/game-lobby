@@ -170,6 +170,17 @@ assert.ok(fs.existsSync(path.join(root, 'favicon.svg')), '要有 favicon.svg');
 const pagesBuild = spawnSync(process.execPath, [path.join(root, 'scripts', 'build-pages.js')], { cwd: root, encoding: 'utf8' });
 assert.equal(pagesBuild.status, 0, pagesBuild.stderr || pagesBuild.stdout);
 const builtIndex = fs.readFileSync(path.join(root, 'dist', 'index.html'), 'utf8');
+const expectedAdSlot = (process.env.ADSENSE_LOBBY_AD_SLOT || '').trim();
+assert.ok(builtIndex.includes('https://pjh-eric.github.io/privacy/'));
+assert.ok(builtIndex.includes('https://pjh-eric.github.io/about/'));
+if (expectedAdSlot) {
+  assert.equal((builtIndex.match(/<ins class="adsbygoogle"/g) || []).length, 1);
+  assert.ok(builtIndex.includes(`data-ad-slot="${expectedAdSlot}"`));
+  assert.ok(builtIndex.includes('data-tag-for-age-treatment="1"'));
+  assert.ok(builtIndex.indexOf('class="lobby-ad"') > builtIndex.indexOf('id="how-to"'));
+} else {
+  assert.ok(!builtIndex.includes('adsbygoogle'));
+}
 const shareImageUrl = new URL(shareImagePath, config.siteUrl).href;
 assert.ok(builtIndex.includes(`property="og:image" content="${shareImageUrl}"`));
 assert.ok(builtIndex.includes(`name="twitter:image" content="${shareImageUrl}"`));

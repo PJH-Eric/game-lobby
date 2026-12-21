@@ -132,6 +132,24 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 `;
 const robots = `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}sitemap.xml\n`;
 
+// 僅在 AdSense 審查與隱私設定完成後，指定大廳的手動廣告單元 ID。
+const lobbyAdSlot = (process.env.ADSENSE_LOBBY_AD_SLOT || '').trim();
+if (lobbyAdSlot && !/^\d{10}$/.test(lobbyAdSlot)) {
+  throw new Error('ADSENSE_LOBBY_AD_SLOT 必須是 10 位數廣告單元 ID');
+}
+const lobbyAd = lobbyAdSlot ? `
+      <aside class="lobby-ad" aria-label="廣告">
+        <span class="lobby-ad-label" data-i18n="ads.label">廣告</span>
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5503628293995583" crossorigin="anonymous"></script>
+        <ins class="adsbygoogle" style="display:block"
+             data-ad-client="ca-pub-5503628293995583"
+             data-ad-slot="${lobbyAdSlot}"
+             data-ad-format="auto"
+             data-full-width-responsive="true"
+             data-tag-for-age-treatment="1"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </aside>` : '';
+
 const oraclePilotOrigins = JSON.parse(process.env.ORACLE_PILOT_ORIGINS || '{}');
 const oraclePilotGames = new Set(['draw-guess', 'guess-ab', 'amaze-go', 'stair-kids', 'house-stack']);
 if (!oraclePilotOrigins || typeof oraclePilotOrigins !== 'object' || Array.isArray(oraclePilotOrigins)) {
@@ -164,12 +182,13 @@ fs.writeFileSync(path.join(output, 'backend-routing.js'), backendRouting, 'utf8'
 
 const indexPath = path.join(output, 'index.html');
 let html = fs.readFileSync(indexPath, 'utf8');
-for (const marker of ['<!--SEO:HEAD-->', '<!--SEO:GAMES-->']) {
+for (const marker of ['<!--SEO:HEAD-->', '<!--SEO:GAMES-->', '<!--ADSENSE:LOBBY-->']) {
   if (!html.includes(marker)) throw new Error(`index.html 缺少標記 ${marker}`);
 }
 html = html
   .replace('<!--SEO:HEAD-->', () => headTags)
-  .replace('<!--SEO:GAMES-->', () => gamesFallback);
+  .replace('<!--SEO:GAMES-->', () => gamesFallback)
+  .replace('<!--ADSENSE:LOBBY-->', () => lobbyAd);
 fs.writeFileSync(indexPath, html, 'utf8');
 
 fs.writeFileSync(path.join(output, 'sitemap.xml'), sitemap, 'utf8');
