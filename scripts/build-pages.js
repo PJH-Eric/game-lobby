@@ -148,36 +148,38 @@ const lobbyAd = lobbyAdSlot ? `
           if (location.hostname === 'pjh-eric.github.io' && /^\\/game-lobby\\/(?:index\\.html)?$/.test(location.pathname)) {
             const placement = document.currentScript.closest('.lobby-ad');
             const ad = placement.querySelector('.adsbygoogle');
-            const viewport = window.innerWidth;
-            const sizes = [[800, 728, 90], [500, 468, 60], [0, 320, 50]];
-            const size = sizes.find(([breakpoint, width]) => viewport >= breakpoint && placement.clientWidth >= width);
-            if (!size) {
+            const width = 320;
+            const height = 50;
+            const fits = () => placement.clientWidth >= width &&
+              !(window.innerWidth > window.innerHeight && window.innerHeight < 500);
+            if (!fits() || !window.IntersectionObserver) {
               placement.remove();
             } else {
-              const [, width, height] = size;
               ad.style.width = width + 'px';
               ad.style.height = height + 'px';
-              const removeIfTooNarrow = () => {
-                if (placement.clientWidth < width) {
-                  placement.remove();
-                  window.removeEventListener('resize', removeIfTooNarrow);
-                }
-              };
-              window.addEventListener('resize', removeIfTooNarrow);
-              const script = document.createElement('script');
-              script.async = true;
-              script.crossOrigin = 'anonymous';
-              script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5503628293995583';
-              script.onload = () => {
-                if (ad.isConnected && placement.clientWidth >= width) {
-                  (window.adsbygoogle = window.adsbygoogle || []).push({});
-                }
-              };
-              script.onerror = () => {
+              const removePlacement = () => {
+                observer.disconnect();
                 placement.remove();
                 window.removeEventListener('resize', removeIfTooNarrow);
               };
-              document.head.appendChild(script);
+              const removeIfTooNarrow = () => { if (!fits()) removePlacement(); };
+              const observer = new IntersectionObserver(entries => {
+                if (!entries.some(entry => entry.isIntersecting) || document.hidden || !fits()) return;
+                observer.disconnect();
+                const script = document.createElement('script');
+                script.async = true;
+                script.crossOrigin = 'anonymous';
+                script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5503628293995583';
+                script.onload = () => {
+                  if (ad.isConnected && fits()) {
+                    (window.adsbygoogle = window.adsbygoogle || []).push({});
+                  }
+                };
+                script.onerror = removePlacement;
+                document.head.appendChild(script);
+              }, { threshold: 0.1 });
+              window.addEventListener('resize', removeIfTooNarrow);
+              observer.observe(ad);
             }
           }
         </script>
