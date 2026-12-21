@@ -403,3 +403,7 @@ html[data-lang="en"] .brand small { display: none; }
 .lobby-ad .adsbygoogle {
   min-height: 100px;
 }
+
+.lobby-ad:has(.adsbygoogle[data-ad-status="unfilled"]) {
+  display: none;
+}

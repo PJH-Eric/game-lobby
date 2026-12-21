@@ -140,14 +140,23 @@ if (lobbyAdSlot && !/^\d{10}$/.test(lobbyAdSlot)) {
 const lobbyAd = lobbyAdSlot ? `
       <aside class="lobby-ad" aria-label="廣告">
         <span class="lobby-ad-label" data-i18n="ads.label">廣告</span>
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5503628293995583" crossorigin="anonymous"></script>
         <ins class="adsbygoogle" style="display:block"
              data-ad-client="ca-pub-5503628293995583"
              data-ad-slot="${lobbyAdSlot}"
              data-ad-format="auto"
              data-full-width-responsive="true"
              data-tag-for-age-treatment="1"></ins>
-        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        <script>
+          if (location.hostname === 'pjh-eric.github.io' && /^\\/game-lobby\\/(?:index\\.html)?$/.test(location.pathname)) {
+            const script = document.createElement('script');
+            script.async = true;
+            script.crossOrigin = 'anonymous';
+            script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5503628293995583';
+            script.onload = () => { (window.adsbygoogle = window.adsbygoogle || []).push({}); };
+            script.onerror = () => document.querySelector('.lobby-ad')?.remove();
+            document.head.appendChild(script);
+          }
+        </script>
       </aside>` : '';
 
 const oraclePilotOrigins = JSON.parse(process.env.ORACLE_PILOT_ORIGINS || '{}');
