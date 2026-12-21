@@ -407,3 +407,11 @@ html[data-lang="en"] .brand small { display: none; }
 .lobby-ad:has(.adsbygoogle[data-ad-status="unfilled"]) {
   display: none;
 }
+
+@media (min-width: 900px) and (max-width: 1160px) and (min-height: 561px) {
+  .section-heading { justify-content: flex-start; flex-wrap: wrap; }
+  .toolbar { flex-wrap: wrap; gap: 12px; }
+  .filter-list { gap: 6px; }
+  .filter-chip { padding-inline: 8px; }
+  .toolbar-tools { flex: 1 1 350px; }
+}
