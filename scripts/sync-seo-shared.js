@@ -15,6 +15,8 @@ for (const game of games) {
     if (game.id === 'house-stack') continue;
     // 3D貪吃蛇是 Vite 建置，不使用這套 public/ 注入流程。
     if (game.id === 'snake-3d') continue;
+    // 描描寫字本的 metadata 直接在 HTML，由專案的 SEO 測試驗證。
+    if (game.id === 'trace-kids' && dest === 'tests/seo.js') continue;
     const expected = fs.readFileSync(path.join(__dirname, 'seo', source), 'utf8');
     const target = path.join(repo, dest);
     // 沒有 public/ 的專案（Vite 建置等）不使用這套注入流程。

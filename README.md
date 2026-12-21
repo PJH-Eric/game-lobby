@@ -119,7 +119,7 @@ GA4 後台可依報表需求建立事件範圍的自訂維度：`game_id`、`mod
 | 密碼鎖 1A2B | `github.io/guess-ab` | 3100 |
 | 天使的策略 | `github.io/angel-strategy` | 3110 |
 | 水管接通 | `github.io/pipe-connect` | 3230 |
-| 合成動物園 | `github.io/merge-zoo` | 3110 |
+| 描描寫字本 | `github.io/trace-kids` | 5180 |
 | 舒爾特方格 | `github.io/schulte-table` | 3120 |
 | 點點花園 | `github.io/dot-garden` | 3110 |
 

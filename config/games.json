@@ -1395,70 +1395,82 @@
       "imageUrl": "https://pjh-eric.github.io/pipe-connect/assets/images/cover.webp"
     },
     {
-      "id": "merge-zoo",
-      "publishedAt": "2026-11-23",
-      "title": "合成動物園",
-      "eyebrow": "動物合成休閒",
-      "description": "把一樣的小動物碰在一起，合成更大隻！八個世界各有不同手感，五段難度、經典無盡、任務闖關 400 關與每日挑戰，還有動物圖鑑與成就。",
-      "icon": "zoo",
+      "id": "trace-kids",
+      "publishedAt": "2026-12-21",
+      "title": "描描寫字本",
+      "eyebrow": "幼兒描寫練習",
+      "description": "跟著綠點和箭頭，一筆一筆練習注音、國字、數字、英文字母和單字。六種題型都有朗讀，寫完可以收集星星和貼紙。",
+      "icon": "trace",
       "accent": "mint",
-      "category": "casual",
+      "category": "brain",
+      "additionalCategories": [
+        "casual"
+      ],
       "tags": [
-        "消除",
-        "闖關",
+        "畫畫",
+        "數字",
         "幼幼班",
         "單機"
       ],
       "modes": [
-        "經典無盡",
-        "任務闖關",
-        "每日挑戰"
+        "注音符號",
+        "國字注音",
+        "數字",
+        "英文字母",
+        "簡單國字",
+        "英文單字"
       ],
-      "controls": "拖曳選位置、放開讓動物落下；點箱子裡的動物可以戳一戳",
-      "launchUrl": "https://pjh-eric.github.io/merge-zoo/",
-      "localPort": 3110,
-      "projectFolder": "merge-zoo",
-      "badge": "療癒",
+      "controls": "用手指或滑鼠沿著箭頭描寫，點「唸給我聽」可以聽發音",
+      "launchUrl": "https://pjh-eric.github.io/trace-kids/",
+      "localPort": 5180,
+      "projectFolder": "trace-kids",
+      "badge": "練寫",
       "i18n": {
         "en": {
-          "title": "Merge Zoo",
-          "eyebrow": "Cozy Animal Merge",
-          "description": "Bump matching animals together to merge them into bigger ones! Eight worlds that each feel different, five difficulty tiers, endless classic play, 400 mission levels and a daily challenge, plus an animal collection and achievements.",
+          "title": "Trace & Write",
+          "eyebrow": "Guided Handwriting",
+          "description": "Follow the green dot and arrows to trace Zhuyin, Chinese characters, numbers, English letters and words. Listen to each prompt and earn stars and stickers as you practise.",
           "tags": [
-            "Matching",
-            "Levels",
+            "Drawing",
+            "Numbers",
             "Little Kids",
             "Solo"
           ],
           "modes": [
-            "Endless Classic",
-            "Mission Levels",
-            "Daily Challenge"
+            "Zhuyin",
+            "Zhuyin Spelling",
+            "Numbers",
+            "English Letters",
+            "Chinese Characters",
+            "English Words"
           ],
-          "controls": "Drag to aim and release to drop; tap an animal in the box to poke it",
-          "badge": "Cozy"
+          "controls": "Trace along the arrows with your finger or mouse, and tap Listen to hear the prompt",
+          "badge": "Handwriting"
         },
         "zh-Hans": {
-          "title": "合成动物园",
-          "eyebrow": "动物合成休闲",
-          "description": "把一样的小动物碰在一起，合成更大只！八个世界各有不同手感，五档难度、经典无尽、任务闯关 400 关与每日挑战，还有动物图鉴与成就。",
+          "title": "描描写字本",
+          "eyebrow": "幼儿描写练习",
+          "description": "跟着绿点和箭头，一笔一笔练习注音、汉字、数字、英文字母和单词。六种题型都有朗读，写完可以收集星星和贴纸。",
           "tags": [
-            "消除",
-            "闯关",
+            "画画",
+            "数字",
             "幼幼班",
             "单机"
           ],
           "modes": [
-            "经典无尽",
-            "任务闯关",
-            "每日挑战"
+            "注音符号",
+            "汉字注音",
+            "数字",
+            "英文字母",
+            "简单汉字",
+            "英文单词"
           ],
-          "controls": "拖动选位置、松开让动物落下；点箱子里的动物可以戳一戳",
-          "badge": "疗愈"
+          "controls": "用手指或鼠标沿着箭头描写，点「念给我听」可以听发音",
+          "badge": "练写"
         }
       },
-      "iconUrl": "https://pjh-eric.github.io/merge-zoo/favicon-96.png",
-      "imageUrl": "https://pjh-eric.github.io/merge-zoo/assets/images/cover.webp"
+      "iconUrl": "https://pjh-eric.github.io/trace-kids/favicon-96.png",
+      "imageUrl": "https://pjh-eric.github.io/trace-kids/assets/images/cover.webp"
     },
     {
       "id": "schulte-table",
