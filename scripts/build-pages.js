@@ -143,18 +143,44 @@ const lobbyAd = lobbyAdSlot ? `
         <ins class="adsbygoogle" style="display:block"
              data-ad-client="ca-pub-5503628293995583"
              data-ad-slot="${lobbyAdSlot}"
-             data-ad-format="auto"
-             data-full-width-responsive="true"
              data-tag-for-age-treatment="1"></ins>
         <script>
           if (location.hostname === 'pjh-eric.github.io' && /^\\/game-lobby\\/(?:index\\.html)?$/.test(location.pathname)) {
-            const script = document.createElement('script');
-            script.async = true;
-            script.crossOrigin = 'anonymous';
-            script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5503628293995583';
-            script.onload = () => { (window.adsbygoogle = window.adsbygoogle || []).push({}); };
-            script.onerror = () => document.querySelector('.lobby-ad')?.remove();
-            document.head.appendChild(script);
+            const placement = document.currentScript.closest('.lobby-ad');
+            const ad = placement.querySelector('.adsbygoogle');
+            const width = 320;
+            const height = 50;
+            const fits = () => placement.clientWidth >= width &&
+              !(window.innerWidth > window.innerHeight && window.innerHeight < 500);
+            if (!fits() || !window.IntersectionObserver) {
+              placement.remove();
+            } else {
+              ad.style.width = width + 'px';
+              ad.style.height = height + 'px';
+              const removePlacement = () => {
+                observer.disconnect();
+                placement.remove();
+                window.removeEventListener('resize', removeIfTooNarrow);
+              };
+              const removeIfTooNarrow = () => { if (!fits()) removePlacement(); };
+              const observer = new IntersectionObserver(entries => {
+                if (!entries.some(entry => entry.isIntersecting) || document.hidden || !fits()) return;
+                observer.disconnect();
+                const script = document.createElement('script');
+                script.async = true;
+                script.crossOrigin = 'anonymous';
+                script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5503628293995583';
+                script.onload = () => {
+                  if (ad.isConnected && fits()) {
+                    (window.adsbygoogle = window.adsbygoogle || []).push({});
+                  }
+                };
+                script.onerror = removePlacement;
+                document.head.appendChild(script);
+              }, { threshold: 0.1 });
+              window.addEventListener('resize', removeIfTooNarrow);
+              observer.observe(ad);
+            }
           }
         </script>
       </aside>` : '';
