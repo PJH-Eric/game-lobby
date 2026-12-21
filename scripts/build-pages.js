@@ -143,18 +143,42 @@ const lobbyAd = lobbyAdSlot ? `
         <ins class="adsbygoogle" style="display:block"
              data-ad-client="ca-pub-5503628293995583"
              data-ad-slot="${lobbyAdSlot}"
-             data-ad-format="auto"
-             data-full-width-responsive="true"
              data-tag-for-age-treatment="1"></ins>
         <script>
           if (location.hostname === 'pjh-eric.github.io' && /^\\/game-lobby\\/(?:index\\.html)?$/.test(location.pathname)) {
-            const script = document.createElement('script');
-            script.async = true;
-            script.crossOrigin = 'anonymous';
-            script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5503628293995583';
-            script.onload = () => { (window.adsbygoogle = window.adsbygoogle || []).push({}); };
-            script.onerror = () => document.querySelector('.lobby-ad')?.remove();
-            document.head.appendChild(script);
+            const placement = document.currentScript.closest('.lobby-ad');
+            const ad = placement.querySelector('.adsbygoogle');
+            const viewport = window.innerWidth;
+            const sizes = [[800, 728, 90], [500, 468, 60], [0, 320, 50]];
+            const size = sizes.find(([breakpoint, width]) => viewport >= breakpoint && placement.clientWidth >= width);
+            if (!size) {
+              placement.remove();
+            } else {
+              const [, width, height] = size;
+              ad.style.width = width + 'px';
+              ad.style.height = height + 'px';
+              const removeIfTooNarrow = () => {
+                if (placement.clientWidth < width) {
+                  placement.remove();
+                  window.removeEventListener('resize', removeIfTooNarrow);
+                }
+              };
+              window.addEventListener('resize', removeIfTooNarrow);
+              const script = document.createElement('script');
+              script.async = true;
+              script.crossOrigin = 'anonymous';
+              script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5503628293995583';
+              script.onload = () => {
+                if (ad.isConnected && placement.clientWidth >= width) {
+                  (window.adsbygoogle = window.adsbygoogle || []).push({});
+                }
+              };
+              script.onerror = () => {
+                placement.remove();
+                window.removeEventListener('resize', removeIfTooNarrow);
+              };
+              document.head.appendChild(script);
+            }
           }
         </script>
       </aside>` : '';

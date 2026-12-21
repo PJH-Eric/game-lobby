@@ -177,6 +177,9 @@ if (expectedAdSlot) {
   assert.equal((builtIndex.match(/<ins class="adsbygoogle"/g) || []).length, 1);
   assert.ok(builtIndex.includes(`data-ad-slot="${expectedAdSlot}"`));
   assert.ok(builtIndex.includes('data-tag-for-age-treatment="1"'));
+  assert.ok(!builtIndex.includes('data-full-width-responsive='));
+  assert.ok(!builtIndex.includes('data-ad-format='));
+  assert.ok(builtIndex.includes("const sizes = [[800, 728, 90], [500, 468, 60], [0, 320, 50]];"));
   assert.ok(builtIndex.indexOf('class="lobby-ad"') > builtIndex.indexOf('id="how-to"'));
 } else {
   assert.ok(!builtIndex.includes('adsbygoogle'));

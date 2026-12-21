@@ -401,7 +401,7 @@ html[data-lang="en"] .brand small { display: none; }
 }
 
 .lobby-ad .adsbygoogle {
-  min-height: 100px;
+  margin-inline: auto;
 }
 
 .lobby-ad:has(.adsbygoogle[data-ad-status="unfilled"]) {
