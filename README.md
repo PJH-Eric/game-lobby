@@ -126,6 +126,7 @@ GA4 後台可依報表需求建立事件範圍的自訂維度：`game_id`、`mod
 | 描描寫字本 | `github.io/trace-kids` | 5180 |
 | 舒爾特方格 | `github.io/schulte-table` | 3120 |
 | 點點花園 | `github.io/dot-garden` | 3110 |
+| 骰子蓋印章 | `github.io/dice-stamp` | 3140 |
 
 你畫我猜與打地鼠的本機預設埠同為 3030；若要同時啟動，請透過 `PORT` 調整其中一個服務。
 

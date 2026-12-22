@@ -1711,6 +1711,75 @@
       },
       "iconUrl": "https://pjh-eric.github.io/checkers-3d/favicon-96.png",
       "imageUrl": "https://pjh-eric.github.io/checkers-3d/assets/images/cover.webp"
+    },
+    {
+      "id": "dice-stamp",
+      "publishedAt": "2026-12-22",
+      "title": "骰子蓋印章",
+      "eyebrow": "翻滾解謎",
+      "description": "翻滾一顆沾了顏料的大骰子，讓顏料面剛好壓在每個虛線圈上。6 個世界 300 關，還有五段難度的隨機挑戰與每日挑戰。",
+      "icon": "dice",
+      "accent": "lemon",
+      "category": "brain",
+      "tags": [
+        "邏輯",
+        "闖關",
+        "幼幼班",
+        "單機"
+      ],
+      "modes": [
+        "300 關闖關",
+        "五段隨機挑戰",
+        "每日挑戰",
+        "提示與無限撤銷"
+      ],
+      "controls": "滑動、點相鄰格子或用方向舵；電腦用方向鍵或 WASD",
+      "launchUrl": "https://pjh-eric.github.io/dice-stamp/",
+      "localPort": 3140,
+      "projectFolder": "dice-stamp",
+      "badge": "闖關",
+      "i18n": {
+        "en": {
+          "title": "Dice Stamp",
+          "eyebrow": "Rolling Puzzle",
+          "description": "Roll a big inky die so the painted face lands on every dashed circle. 300 levels across 6 worlds, plus random and daily puzzles in five difficulties.",
+          "tags": [
+            "Logic",
+            "Levels",
+            "Little Kids",
+            "Solo"
+          ],
+          "modes": [
+            "300 Levels",
+            "Five Random Difficulties",
+            "Daily Puzzles",
+            "Hints & Unlimited Undo"
+          ],
+          "controls": "Swipe, tap a neighboring square or use the pad; arrow keys or WASD on a computer",
+          "badge": "Levels"
+        },
+        "zh-Hans": {
+          "title": "骰子盖印章",
+          "eyebrow": "翻滚解谜",
+          "description": "翻滚一颗沾了颜料的大骰子，让颜料面刚好压在每个虚线圈上。6 个世界 300 关，还有五段难度的随机挑战与每日挑战。",
+          "tags": [
+            "逻辑",
+            "闯关",
+            "幼幼班",
+            "单机"
+          ],
+          "modes": [
+            "300 关闯关",
+            "五段随机挑战",
+            "每日挑战",
+            "提示与无限撤销"
+          ],
+          "controls": "滑动、点相邻格子或用方向舵；电脑用方向键或 WASD",
+          "badge": "闯关"
+        }
+      },
+      "iconUrl": "https://pjh-eric.github.io/dice-stamp/favicon-96.png",
+      "imageUrl": "https://pjh-eric.github.io/dice-stamp/assets/images/cover.webp"
     }
   ],
   "i18n": {
