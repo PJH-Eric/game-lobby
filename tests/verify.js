@@ -19,7 +19,7 @@ const configPath = path.join(root, 'config', 'games.json');
 const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
 
 assert.equal(config.version, 1);
-assert.equal(config.games.length, 21);
+assert.equal(config.games.length, 22);
 const dotGarden = config.games.find((game) => game.id === 'dot-garden');
 assert.ok(dotGarden, '清單要包含點點花園');
 assert.equal(dotGarden.launchUrl, 'https://pjh-eric.github.io/dot-garden/');

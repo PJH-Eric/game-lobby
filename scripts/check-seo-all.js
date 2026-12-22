@@ -19,6 +19,12 @@ async function main() {
   for (const game of config.games) {
     try {
       const repo = path.resolve(root, '..', game.projectFolder);
+      if (game.id === 'checkers-3d') {
+        const result = spawnSync(process.execPath, ['seo-analytics.test.mjs', ...(process.argv.includes('--local') ? [] : ['--live'])], { cwd: repo, encoding: 'utf8' });
+        if (result.status !== 0) throw new Error(result.stdout + result.stderr);
+        console.log(result.stdout.trim());
+        continue;
+      }
       if (game.id === 'snake-3d') {
         const result = runSnakeAnalytics(repo);
         if (result.status !== 0) throw new Error(result.stdout + result.stderr);

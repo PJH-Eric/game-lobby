@@ -91,7 +91,7 @@ try {
   for (const game of config.games) {
     if (only && game.id !== only) continue;
     const folder = path.join(workspace, game.projectFolder, 'public');
-    let html = fs.readFileSync(path.join(folder, 'index.html'), 'utf8');
+    let html = fs.readFileSync(path.join(game.id === 'checkers-3d' ? path.dirname(folder) : folder, 'index.html'), 'utf8');
     const seoFile = path.join(workspace, game.projectFolder, 'seo.config.json');
     assert.equal(game.iconUrl, game.launchUrl + 'favicon-96.png');
     assert.equal(game.imageUrl, game.launchUrl + 'assets/images/cover.webp');

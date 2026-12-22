@@ -14,7 +14,7 @@ const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
 const publicId = 'G-PG79WZK8QY';
 
 async function main() {
-  for (const game of games.filter(game => game.id !== 'maze-roll' && game.id !== 'snake-3d')) {
+  for (const game of games.filter(game => game.id !== 'maze-roll' && game.id !== 'snake-3d' && game.id !== 'checkers-3d')) {
     const folder = path.join(temp, game.id);
     fs.mkdirSync(path.join(folder, 'public'), { recursive: true });
     fs.copyFileSync(path.join(root, game.id, 'seo.config.json'), path.join(folder, 'seo.config.json'));
@@ -47,7 +47,7 @@ async function main() {
   page.on('pageerror', error => errors.push(error.message));
   const events = () => page.evaluate(() => (window.dataLayer || []).map(args => Array.from(args)).filter(args => args[0] === 'event'));
   try {
-    for (const id of ['game-lobby', ...games.map(game => game.id)]) {
+    for (const id of ['game-lobby', ...games.filter(game => game.id !== 'checkers-3d').map(game => game.id)]) {
       const before = tagLoads;
       await page.goto('https://pjh-eric.github.io/' + id + '/?token=private-token#private-hash');
       await page.waitForFunction(() => !!window.GameAnalytics);

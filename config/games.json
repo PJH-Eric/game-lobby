@@ -1633,6 +1633,84 @@
       },
       "iconUrl": "https://pjh-eric.github.io/dot-garden/favicon-96.png",
       "imageUrl": "https://pjh-eric.github.io/dot-garden/assets/images/cover.webp"
+    },
+    {
+      "id": "checkers-3d",
+      "publishedAt": "2026-12-22",
+      "title": "3D 跳棋",
+      "eyebrow": "星形棋盤對弈",
+      "description": "在立體星形棋盤上連跳過棋子，挑戰五段電腦或與朋友雙人、三人對戰。四款主題、兔子與烏龜道具卡，支援觀戰與聊天。",
+      "icon": "reversi",
+      "accent": "mint",
+      "category": "turn",
+      "tags": [
+        "棋類",
+        "3D",
+        "單機",
+        "電腦對戰",
+        "線上多人",
+        "觀戰"
+      ],
+      "modes": [
+        "單機練習",
+        "五段 AI",
+        "線上多人",
+        "觀戰",
+        "邀請連結"
+      ],
+      "controls": "點選棋子再選擇亮起的落點，拖曳旋轉棋盤、雙指縮放",
+      "launchUrl": "https://pjh-eric.github.io/checkers-3d/",
+      "localPort": 3110,
+      "projectFolder": "checkers-3d",
+      "badge": "對戰",
+      "i18n": {
+        "en": {
+          "title": "3D Chinese Checkers",
+          "eyebrow": "Star Board Strategy",
+          "description": "Hop across a 3D star board against five AI levels or two to three online players. Four themes, rabbit and turtle cards, spectating and chat.",
+          "tags": [
+            "Board Game",
+            "3D",
+            "Solo",
+            "vs Computer",
+            "Online Multiplayer",
+            "Spectate"
+          ],
+          "modes": [
+            "Solo Practice",
+            "Five AI Levels",
+            "Online Multiplayer",
+            "Spectate",
+            "Invite Link"
+          ],
+          "controls": "Tap a pawn then a highlighted destination. Drag to rotate and pinch to zoom.",
+          "badge": "Versus"
+        },
+        "zh-Hans": {
+          "title": "3D 跳棋",
+          "eyebrow": "星形棋盘对弈",
+          "description": "在立体星形棋盘上连跳过棋子，挑战五段电脑或与朋友双人、三人对战。四款主题、兔子与乌龟道具卡，支持观战与聊天。",
+          "tags": [
+            "棋类",
+            "3D",
+            "单机",
+            "电脑对战",
+            "线上多人",
+            "观战"
+          ],
+          "modes": [
+            "单机练习",
+            "五段 AI",
+            "线上多人",
+            "观战",
+            "邀请链接"
+          ],
+          "controls": "点选棋子再选择亮起的落点，拖动旋转棋盘、双指缩放",
+          "badge": "对战"
+        }
+      },
+      "iconUrl": "https://pjh-eric.github.io/checkers-3d/favicon-96.png",
+      "imageUrl": "https://pjh-eric.github.io/checkers-3d/assets/images/cover.webp"
     }
   ],
   "i18n": {

@@ -26,6 +26,12 @@ for (const game of [{ id: 'lobby', repo: root }, ...games.map(game => ({ id: gam
     if (config.id !== game.id) { failed = true; console.error(game.id + ' GA game_id 與大廳 ID 不一致'); }
     continue;
   }
+  if (game.id === 'checkers-3d') {
+    const result = spawnSync(process.execPath, ['seo-analytics.test.mjs'], { cwd: game.repo, encoding: 'utf8' });
+    if (result.status !== 0) { failed = true; console.error(game.id, result.stdout, result.stderr); }
+    else console.log('✓ GA4 ' + game.id);
+    continue;
+  }
   if (game.id === 'snake-3d') {
     const result = runSnakeAnalytics(game.repo);
     if (result.status !== 0) { failed = true; console.error(game.id, result.stdout, result.stderr); }
