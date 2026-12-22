@@ -1780,6 +1780,75 @@
       },
       "iconUrl": "https://pjh-eric.github.io/dice-stamp/favicon-96.png",
       "imageUrl": "https://pjh-eric.github.io/dice-stamp/assets/images/cover.webp"
+    },
+    {
+      "id": "fruit-slice",
+      "publishedAt": "2026-12-22",
+      "title": "水果切切樂",
+      "eyebrow": "滑動快切",
+      "description": "手指一滑就把水果切開，看看 20 種水果裡面長什麼樣子。照訂單闖 30 關果汁店，或挑戰 60 秒高分，小心別碰到蜂窩。",
+      "icon": "slice",
+      "accent": "coral",
+      "category": "action",
+      "tags": [
+        "反應",
+        "闖關",
+        "幼幼班",
+        "單機"
+      ],
+      "modes": [
+        "限時切切",
+        "30 關果汁店",
+        "不漏接",
+        "幼幼班"
+      ],
+      "controls": "手指或滑鼠滑過水果；電腦也可按 1～5",
+      "launchUrl": "https://pjh-eric.github.io/fruit-slice/",
+      "localPort": 3250,
+      "projectFolder": "fruit-slice",
+      "badge": "快手",
+      "i18n": {
+        "en": {
+          "title": "Fruit Slice",
+          "eyebrow": "Swipe & Slice",
+          "description": "Swipe to slice 20 kinds of fruit and see what is inside. Fill orders through 30 juice shop levels or chase a 60-second high score, and stay clear of the beehives.",
+          "tags": [
+            "Reflex",
+            "Levels",
+            "Little Kids",
+            "Solo"
+          ],
+          "modes": [
+            "Time Attack",
+            "30 Juice Shop Levels",
+            "No Drops",
+            "Little Ones"
+          ],
+          "controls": "Swipe across fruit with a finger or mouse; keys 1–5 on a computer",
+          "badge": "Quick Hands"
+        },
+        "zh-Hans": {
+          "title": "水果切切乐",
+          "eyebrow": "滑动快切",
+          "description": "手指一滑就把水果切开，看看 20 种水果里面长什么样子。照订单闯 30 关果汁店，或挑战 60 秒高分，小心别碰到蜂窝。",
+          "tags": [
+            "反应",
+            "闯关",
+            "幼幼班",
+            "单机"
+          ],
+          "modes": [
+            "限时切切",
+            "30 关果汁店",
+            "不漏接",
+            "幼幼班"
+          ],
+          "controls": "手指或鼠标滑过水果；电脑也可按 1～5",
+          "badge": "快手"
+        }
+      },
+      "iconUrl": "https://pjh-eric.github.io/fruit-slice/favicon-96.png",
+      "imageUrl": "https://pjh-eric.github.io/fruit-slice/assets/images/cover.webp"
     }
   ],
   "i18n": {
