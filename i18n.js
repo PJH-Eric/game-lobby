@@ -337,6 +337,18 @@
   }
 
   lang = detect();
+  function syncStoredLanguage() {
+    var stored = readStored();
+    if (stored && stored !== lang) setLang(stored, { persist: false });
+  }
+  if (root.addEventListener) {
+    root.addEventListener('storage', function (event) {
+      if (event.key === KEY) syncStoredLanguage();
+    });
+    root.addEventListener('pageshow', function (event) {
+      if (event.persisted) syncStoredLanguage();
+    });
+  }
   if (root.document) root.document.documentElement.setAttribute('lang', lang);
 
 
