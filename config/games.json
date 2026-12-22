@@ -1717,7 +1717,7 @@
       "publishedAt": "2026-12-22",
       "title": "骰子蓋印章",
       "eyebrow": "翻滾解謎",
-      "description": "翻滾一顆沾了顏料的大骰子，讓顏料面剛好壓在每個虛線圈上。6 個世界 300 關，還有五段難度的隨機挑戰與每日挑戰。",
+      "description": "翻滾一顆沾了顏料的大骰子，讓顏料面剛好壓在每個虛線圈上。五段難度各 100 關、共 500 關，還有隨機挑戰與每日挑戰。",
       "icon": "dice",
       "accent": "lemon",
       "category": "brain",
@@ -1728,7 +1728,7 @@
         "單機"
       ],
       "modes": [
-        "300 關闖關",
+        "500 關闖關",
         "五段隨機挑戰",
         "每日挑戰",
         "提示與無限撤銷"
@@ -1742,7 +1742,7 @@
         "en": {
           "title": "Dice Stamp",
           "eyebrow": "Rolling Puzzle",
-          "description": "Roll a big inky die so the painted face lands on every dashed circle. 300 levels across 6 worlds, plus random and daily puzzles in five difficulties.",
+          "description": "Roll a big inky die so the painted face lands on every dashed circle. 500 levels, 100 in each of five difficulties, plus random and daily puzzles.",
           "tags": [
             "Logic",
             "Levels",
@@ -1750,7 +1750,7 @@
             "Solo"
           ],
           "modes": [
-            "300 Levels",
+            "500 Levels",
             "Five Random Difficulties",
             "Daily Puzzles",
             "Hints & Unlimited Undo"
@@ -1761,7 +1761,7 @@
         "zh-Hans": {
           "title": "骰子盖印章",
           "eyebrow": "翻滚解谜",
-          "description": "翻滚一颗沾了颜料的大骰子，让颜料面刚好压在每个虚线圈上。6 个世界 300 关，还有五段难度的随机挑战与每日挑战。",
+          "description": "翻滚一颗沾了颜料的大骰子，让颜料面刚好压在每个虚线圈上。五段难度各 100 关、共 500 关，还有随机挑战与每日挑战。",
           "tags": [
             "逻辑",
             "闯关",
@@ -1769,7 +1769,7 @@
             "单机"
           ],
           "modes": [
-            "300 关闯关",
+            "500 关闯关",
             "五段随机挑战",
             "每日挑战",
             "提示与无限撤销"
