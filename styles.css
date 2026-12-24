@@ -415,3 +415,29 @@ html[data-lang="en"] .brand small { display: none; }
   .filter-chip { padding-inline: 8px; }
   .toolbar-tools { flex: 1 1 350px; }
 }
+
+.featured-game {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding: 12px 18px;
+  color: var(--ink);
+  background: linear-gradient(110deg, #fff0ad, #fff9e7);
+  border: 2px solid #edce77;
+  border-radius: 20px;
+  box-shadow: 0 4px 0 #edd69b;
+  text-decoration: none;
+}
+.featured-game:hover, .featured-game:focus-visible { border-color: var(--ink); }
+.featured-game img { transform: rotate(-8deg); }
+.featured-copy { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 14px; font-size: 14px; }
+.featured-copy strong { font-size: 18px; }
+.featured-action { margin-left: auto; padding: 9px 15px; white-space: nowrap; font-size: 13px; font-weight: 800; border-radius: 14px; background: var(--ink); color: white; }
+@media (max-width: 680px) {
+  .featured-game { gap: 9px; padding: 10px; }
+  .featured-game img { width: 36px; height: 36px; }
+  .featured-copy { flex-direction: column; font-size: 12px; }
+  .featured-copy strong { font-size: 16px; }
+  .featured-action { padding: 8px 10px; font-size: 12px; }
+}

@@ -83,6 +83,14 @@
             <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="game-search" type="search" placeholder="搜尋遊戲…" aria-label="搜尋遊戲" data-i18n-attr="placeholder=search.placeholder;aria-label=search.aria"></label>
           </div>
         </div>
+        <a id="featured-game" class="featured-game" hidden>
+          <img class="featured-icon" alt="" width="48" height="48">
+          <span class="featured-copy">
+            <strong><!--FEATURE:TITLE--></strong>
+            <span><!--FEATURE:TEXT--></span>
+          </span>
+          <span class="featured-action"><span data-i18n="card.play">立即遊玩</span> →</span>
+        </a>
         <div class="games-grid" id="games-grid" aria-live="polite">
           <!--SEO:GAMES-->
           <div class="loading-state"><span class="loader"></span><p data-i18n="loading">正在把遊戲卡片搬上島…</p></div>

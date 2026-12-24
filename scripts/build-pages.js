@@ -217,6 +217,16 @@ fs.writeFileSync(path.join(output, 'backend-routing.js'), backendRouting, 'utf8'
 
 const indexPath = path.join(output, 'index.html');
 let html = fs.readFileSync(indexPath, 'utf8');
+const featured = games.find((game) => game.id === config.featuredGameId);
+if (featured) {
+  html = html
+    .replace('class="featured-game" hidden', () =>
+      `class="featured-game" data-game-id="${escapeHtml(featured.id)}" href="${escapeHtml(featured.launchUrl)}"`)
+    .replace('<img class="featured-icon" alt="" width="48" height="48">', () =>
+      `<img class="featured-icon" src="${escapeHtml(featured.iconUrl)}" alt="" width="48" height="48">`)
+    .replace('<!--FEATURE:TITLE-->', () => escapeHtml(featured.title))
+    .replace('<!--FEATURE:TEXT-->', () => escapeHtml(featured.featureText || featured.eyebrow));
+}
 for (const marker of ['<!--SEO:HEAD-->', '<!--SEO:GAMES-->', '<!--ADSENSE:LOBBY-->']) {
   if (!html.includes(marker)) throw new Error(`index.html 缺少標記 ${marker}`);
 }

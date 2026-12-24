@@ -3,7 +3,7 @@
   "title": "遊戲小小島",
   "siteUrl": "https://pjh-eric.github.io/game-lobby/",
   "googleSiteVerification": "rlPZdhvS03EIxWXpZQsbp7esFPkyqIRBqdpBdkF1Tbk",
-  "featuredGameId": "flip-match",
+  "featuredGameId": "dice-stamp",
   "games": [
     {
       "id": "flip-match",
@@ -1714,10 +1714,12 @@
     },
     {
       "id": "dice-stamp",
+      "searchTerms": ["色子", "骰子解密", "色子解密", "益智闖關", "空間推理", "骰子益智", "dice puzzle"],
       "publishedAt": "2026-12-22",
       "title": "骰子蓋印章",
       "eyebrow": "翻滾解謎",
-      "description": "翻滾一顆沾了顏料的大骰子，讓顏料面剛好壓在每個虛線圈上。五段難度各 100 關、共 500 關，還有隨機挑戰與每日挑戰。",
+      "featureText": "第一關只要兩步，你能找出路線嗎？",
+      "description": "翻滾骰子，讓沾了顏料的那面落在目標圈上！這款單人骰子解謎遊戲有 500 關，還有每日挑戰和隨機謎題。",
       "icon": "dice",
       "accent": "lemon",
       "category": "brain",
@@ -1742,7 +1744,8 @@
         "en": {
           "title": "Dice Stamp",
           "eyebrow": "Rolling Puzzle",
-          "description": "Roll a big inky die so the painted face lands on every dashed circle. 500 levels, 100 in each of five difficulties, plus random and daily puzzles.",
+          "featureText": "Can you solve the first puzzle in two moves?",
+          "description": "Roll the die to land its painted face on each target. Try 500 solo dice puzzles, daily challenges and random boards.",
           "tags": [
             "Logic",
             "Levels",
@@ -1761,7 +1764,8 @@
         "zh-Hans": {
           "title": "骰子盖印章",
           "eyebrow": "翻滚解谜",
-          "description": "翻滚一颗沾了颜料的大骰子，让颜料面刚好压在每个虚线圈上。五段难度各 100 关、共 500 关，还有随机挑战与每日挑战。",
+          "featureText": "第一关只要两步，你能找出路线吗？",
+          "description": "翻滚骰子，让沾了颜料的那面落在目标圈上！这款单人骰子解谜游戏有 500 关，还有每日挑战和随机谜题。",
           "tags": [
             "逻辑",
             "闯关",

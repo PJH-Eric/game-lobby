@@ -190,7 +190,7 @@
       const matchesFilter = state.filter === 'all'
         || game.category === state.filter
         || (game.additionalCategories || []).includes(state.filter);
-      const haystack = [game.title, game.description, game.eyebrow, ...(game.tags || [])].join(' ').toLowerCase();
+      const haystack = [game.title, game.description, game.eyebrow, ...(game.tags || []), ...(game.searchTerms || [])].join(' ').toLowerCase();
       return matchesFilter && (!query || haystack.includes(query));
     });
     return sortGames(filteredGames);
@@ -201,6 +201,17 @@
     const emptyState = $('#empty-state');
     if (!gamesGrid) return;
     const games = visibleGames();
+    const feature = $('#featured-game');
+    const pick = state.games.find((game) => game.id === state.config?.featuredGameId);
+    feature.hidden = !pick || !!state.query.trim() || !games.includes(pick);
+    if (!feature.hidden) {
+      const game = loc(pick);
+      feature.dataset.gameId = game.id;
+      feature.href = gameUrl(game);
+      $('img', feature).src = game.iconUrl;
+      $('strong', feature).textContent = game.title;
+      $('.featured-copy span', feature).textContent = game.featureText || game.eyebrow;
+    }
     gamesGrid.innerHTML = games.length ? games.map(cardMarkup).join('') : '';
     emptyState.hidden = games.length > 0;
     $('#all-count').textContent = state.games.length;
@@ -389,6 +400,10 @@
       window.GameAnalytics.track('filter_games', { category: button.dataset.filter });
     }));
     $('#game-search').addEventListener('input', (event) => { state.query = event.target.value; state.filter = 'all'; $$('.filter-chip').forEach((button) => button.classList.toggle('active', button.dataset.filter === 'all')); renderGames(); });
+    $('#featured-game').addEventListener('click', (event) => {
+      trackSelection(event.currentTarget.dataset.gameId, 'featured_game');
+      playSfx('open');
+    });
     const sortTrigger = $('#game-sort');
     const sortMenu = $('#game-sort-options');
     sortTrigger.addEventListener('click', () => {
