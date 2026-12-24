@@ -19,7 +19,11 @@ const configPath = path.join(root, 'config', 'games.json');
 const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
 
 assert.equal(config.version, 1);
-assert.equal(config.games.length, 24);
+assert.equal(config.games.length, 25);
+const cometCrash = config.games.find((game) => game.id === 'comet-crash');
+assert.ok(cometCrash, '清單要包含隕石撞地球');
+assert.equal(cometCrash.icon, 'comet');
+assert.ok(!cometCrash.modes.some((mode) => /線上|電腦|AI/.test(mode)), '隕石撞地球是純單機');
 const fruitSlice = config.games.find((game) => game.id === 'fruit-slice');
 assert.ok(fruitSlice, '清單要包含水果切切樂');
 assert.equal(fruitSlice.icon, 'slice');
@@ -246,9 +250,9 @@ const allowedTags = new Set(['記憶', '邏輯', '數字', '消除', '畫畫', '
 /* 線上固定只能兩個人的遊戲（各遊戲 repo 的規劃書／README 寫明 2 人）寫「線上雙人」，其餘寫「線上多人」 */
 const twoPlayerOnly = new Set(['flip-match', 'stair-kids', 'pool-duel', 'reversi', 'curling-duel']);
 /* 純單機遊戲（沒有線上、電腦對手與觀戰） */
-const soloOnly = new Set(['domino-push', 'pipe-connect', 'trace-kids', 'dice-stamp', 'fruit-slice']);
+const soloOnly = new Set(['domino-push', 'pipe-connect', 'trace-kids', 'dice-stamp', 'fruit-slice', 'comet-crash']);
 const kidsGames = new Set(['fruit-link', 'stair-kids', 'bomb-squad',
-  'pool-duel', 'reversi', 'amaze-go', 'maze-roll', 'house-stack', 'snake-3d', 'domino-push', 'guess-ab', 'angel-strategy', 'pipe-connect', 'trace-kids', 'schulte-table', 'dot-garden', 'dice-stamp', 'fruit-slice']);
+  'pool-duel', 'reversi', 'amaze-go', 'maze-roll', 'house-stack', 'snake-3d', 'domino-push', 'guess-ab', 'angel-strategy', 'pipe-connect', 'trace-kids', 'schulte-table', 'dot-garden', 'dice-stamp', 'fruit-slice', 'comet-crash']);
 const featureTags = ['幼幼班', '單機', '電腦對戰', '三段 AI', '線上雙人', '線上多人', '觀戰'];
 const tagTranslations = {
   記憶: 'Memory', 邏輯: 'Logic', 數字: 'Numbers', 消除: 'Matching', 畫畫: 'Drawing', 派對: 'Party',

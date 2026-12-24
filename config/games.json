@@ -1853,6 +1853,72 @@
       },
       "iconUrl": "https://pjh-eric.github.io/fruit-slice/favicon-96.png",
       "imageUrl": "https://pjh-eric.github.io/fruit-slice/assets/images/cover.webp"
+    },
+    {
+      "id": "comet-crash",
+      "publishedAt": "2026-12-24",
+      "title": "隕石撞地球",
+      "eyebrow": "3D 隕石射擊",
+      "description": "點地球哪裡，隕石就打向哪裡！300 關砸中指定的國家、城市與地形，邊玩邊認識世界，還有 12 種隕石和無限挑戰。",
+      "icon": "comet",
+      "accent": "lilac",
+      "category": "action",
+      "tags": [
+        "3D",
+        "射擊",
+        "幼幼班",
+        "單機"
+      ],
+      "modes": [
+        "300 關闖關",
+        "無限挑戰",
+        "幼幼班"
+      ],
+      "controls": "點一下發射，拖曳轉動地球，雙指或滾輪縮放",
+      "launchUrl": "https://pjh-eric.github.io/comet-crash/",
+      "localPort": 3270,
+      "projectFolder": "comet-crash",
+      "badge": "3D 地球",
+      "i18n": {
+        "en": {
+          "title": "Comet Crash",
+          "eyebrow": "3D Meteor Shooter",
+          "description": "Tap anywhere on Earth and a meteor hits it! Strike countries, cities and landforms across 300 levels and learn the world as you play, with 12 meteors and an endless mode.",
+          "tags": [
+            "3D",
+            "Shooting",
+            "Little Kids",
+            "Solo"
+          ],
+          "modes": [
+            "300 Levels",
+            "Endless Challenge",
+            "Little Ones"
+          ],
+          "controls": "Tap to fire, drag to spin the globe, pinch or scroll to zoom",
+          "badge": "3D Earth"
+        },
+        "zh-Hans": {
+          "title": "陨石撞地球",
+          "eyebrow": "3D 陨石射击",
+          "description": "点地球哪里，陨石就打向哪里！300 关砸中指定的国家、城市与地形，边玩边认识世界，还有 12 种陨石和无限挑战。",
+          "tags": [
+            "3D",
+            "射击",
+            "幼幼班",
+            "单机"
+          ],
+          "modes": [
+            "300 关闯关",
+            "无限挑战",
+            "幼幼班"
+          ],
+          "controls": "点一下发射，拖动转动地球，双指或滚轮缩放",
+          "badge": "3D 地球"
+        }
+      },
+      "iconUrl": "https://pjh-eric.github.io/comet-crash/favicon-96.png",
+      "imageUrl": "https://pjh-eric.github.io/comet-crash/assets/images/cover.webp"
     }
   ],
   "i18n": {
