@@ -5,6 +5,25 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
+  async function healthProbe(endpoint) {
+    // Probe the standby over HTTP instead of opening a WebSocket: a socket
+    // probe wakes its Durable Object and burns duration quota. Fall back to
+    // the socket probe if health is not answering yet (older deployment).
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), endpoint.timeoutMs);
+      try {
+        const response = await fetch(new URL(endpoint.healthPath, endpoint.url + '/'), {
+          signal: controller.signal, cache: 'no-store'
+        });
+        if (response.ok) return true;
+      } finally {
+        clearTimeout(timer);
+      }
+    } catch { /* fall through to the socket probe */ }
+    return socketProbe(endpoint);
+  }
+
   function socketProbe(endpoint) {
     return new Promise(resolve => {
       let socket;
@@ -56,7 +75,7 @@
     return false;
   }
 
-  function createBackendRouter({ primary, standby, endpoints = [primary, standby], pinOnly = [], pin, probe = socketProbe }) {
+  function createBackendRouter({ primary, standby, endpoints = [primary, standby], pinOnly = [], pin, probe = endpoint => endpoint.healthPath ? healthProbe(endpoint) : socketProbe(endpoint) }) {
     const candidates = endpoints.filter(Boolean);
     const pinned = [...candidates, ...pinOnly].find(endpoint => endpoint.id === pin);
     let selected = pinned;

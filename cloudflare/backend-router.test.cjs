@@ -96,6 +96,12 @@ test('水果連連看使用 Render 與 Cloudflare', () => {
   assert.deepEqual(siteEndpoints('fruit-link').map(endpoint => endpoint.id), ['render', 'cloudflare']);
 });
 
+test('Cloudflare 備援用 HTTP /health 探測，不開 WebSocket 喚醒 DO', () => {
+  const cloudflare = siteEndpoints('fruit-link').find(endpoint => endpoint.id === 'cloudflare');
+  assert.equal(cloudflare.healthPath, '/health');
+  assert.match(routerSource, /endpoint\.healthPath \? healthProbe\(endpoint\) : socketProbe\(endpoint\)/);
+});
+
 for (const [game, renderName, websocketPath] of pilotGames) {
   test(`${game}: Oracle first, Render wake within 45 seconds, Cloudflare at 50 seconds`, async () => {
     const oracleUrl = `https://${game}.oracle.example`;

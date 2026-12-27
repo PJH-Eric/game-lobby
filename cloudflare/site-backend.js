@@ -32,7 +32,7 @@
   const websocketPath = path === '/socket.io/' ? path + '?EIO=4&transport=websocket' : path;
   const cloudflare = {
     id: 'cloudflare', url: 'https://' + workerName + '.eric-games.workers.dev',
-    websocketPath, timeoutMs: 12000
+    websocketPath, timeoutMs: 12000, healthPath: '/health'
   };
   // The Render service for Bomb Squad needs a confirmed endpoint.
   const origin = renderName ? {

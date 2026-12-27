@@ -42,6 +42,11 @@ export default {
       }
       if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
       if (request.method !== 'GET') return new Response('Method not allowed', { status: 405, headers });
+      // Answer health checks at the edge: forwarding them would wake the
+      // Durable Object and burn its daily duration quota for a probe.
+      if (url.pathname === '/health') {
+        return Response.json({ ok: true, service: game.id }, { headers });
+      }
     }
 
     const id = env.LOBBY.idFromName(`${game.id}-${DO_VERSION}`);

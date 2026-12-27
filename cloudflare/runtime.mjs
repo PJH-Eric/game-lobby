@@ -2,11 +2,31 @@ import { EventEmitter } from 'node:events';
 
 export const allowedOrigin = 'https://pjh-eric.github.io';
 
+// A held-open WebSocket keeps the Durable Object awake and billing duration
+// even when nobody is playing. Close connections with no real game traffic
+// for this long; clients can reconnect. Heartbeats do not count as traffic.
+export const IDLE_TIMEOUT_MS = 10 * 60 * 1000;
+const IDLE_SWEEP_MS = 60 * 1000;
+
+function isHeartbeat(message) {
+  if (typeof message !== 'string') return false;
+  // Engine.IO ping/pong packets.
+  if (message === '2' || message === '3') return true;
+  if (message.length > 64 || message[0] !== '{') return false;
+  try {
+    const type = JSON.parse(message).type;
+    return type === 'ping' || type === 'pong' || type === 'heartbeat';
+  } catch {
+    return false;
+  }
+}
+
 function connectSocket(socket, maxPayload) {
   const connection = new EventEmitter();
   const encoder = new TextEncoder();
   connection.data = {};
   connection.lastSeen = Date.now();
+  connection.lastActivity = connection.lastSeen;
   Object.defineProperties(connection, {
     alive: { get: () => socket.readyState === WebSocket.OPEN },
     readyState: { get: () => socket.readyState }
@@ -17,6 +37,7 @@ function connectSocket(socket, maxPayload) {
       return;
     }
     try {
+      if (!isHeartbeat(message)) connection.lastActivity = Date.now();
       socket.send(message);
       if (callback) queueMicrotask(() => callback());
     } catch (error) {
@@ -41,6 +62,7 @@ function connectSocket(socket, maxPayload) {
       return;
     }
     connection.lastSeen = Date.now();
+    if (!isHeartbeat(data)) connection.lastActivity = connection.lastSeen;
     connection.emit('message', data, false);
   });
   const close = () => {
@@ -80,6 +102,14 @@ export function createRuntime(game, socketIo) {
   let onConnection;
   let clientCount = 0;
   const timers = new Set();
+  const connections = new Set();
+  let idleSweep;
+  function sweepIdle() {
+    const cutoff = Date.now() - IDLE_TIMEOUT_MS;
+    for (const connection of connections) {
+      if (connection.lastActivity <= cutoff) connection.close(1001);
+    }
+  }
   const runtime = {
     http: { createServer: createHttpServer },
     express,
@@ -118,7 +148,10 @@ export function createRuntime(game, socketIo) {
     },
     open(socket, request, gameServer) {
       const connection = connectSocket(socket, game.maxPayload);
+      connections.add(connection);
+      connection.once('close', () => connections.delete(connection));
       if (clientCount++ === 0) {
+        idleSweep = setInterval(sweepIdle, IDLE_SWEEP_MS);
         for (const timer of timers) timer.handle = setInterval(timer.callback, timer.delay);
         gameServer.loop?.start();
       }
@@ -126,6 +159,8 @@ export function createRuntime(game, socketIo) {
         // Let the game's own disconnect listener update seats and broadcast first.
         queueMicrotask(() => {
           if (--clientCount) return;
+          clearInterval(idleSweep);
+          idleSweep = undefined;
           for (const timer of timers) {
             clearInterval(timer.handle);
             timer.handle = undefined;
