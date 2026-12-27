@@ -12,5 +12,7 @@ module.exports = {
   'maze-roll': { path: '/ws', maxPayload: 4096 },
   'snake-3d': { path: '/ws', maxPayload: 4000, entry: 'server/server.js' },
   'bomb-squad': { path: '/ws', maxPayload: 4000 },
-  'ultimate-code': { path: '/ws', maxPayload: 8192 }
+  'ultimate-code': { path: '/ws', maxPayload: 8192 },
+  'schulte-table': { path: '/ws', maxPayload: 4096 },
+  'dot-garden': { path: '/socket.io/', maxPayload: 200000, socketIo: true }
 };

@@ -33,7 +33,7 @@ function gameFactory(id, game, serverFile) {
     source = replaceOnce(source, /server\.on\('upgrade',[\s\S]*?\n\}\);/, '');
     source += '\nruntime.ws.attach(server, { onConnection: handleClient });\nmodule.exports = { server };\n';
   }
-  if (['guess-ab', 'pool-duel', 'stair-kids', 'bomb-squad'].includes(id)) {
+  if (['guess-ab', 'pool-duel', 'stair-kids', 'bomb-squad', 'schulte-table'].includes(id)) {
     source = replaceOnce(source, /require\('\.\/lib\/ws\.js'\)/, 'runtime.ws');
   }
   if (id === 'guess-ab' && source.includes('const roomStore =')) {
@@ -44,8 +44,13 @@ function gameFactory(id, game, serverFile) {
     source = replaceOnce(source, /require\('ws'\)/, 'runtime.ws');
   }
   if (id === 'amaze-go') {
-    source = replaceOnce(source, /const hub = new Hub\(\);/,
-      'const hub = new Hub({ sweep: runtime.setInterval, clearSweep: runtime.clearInterval });');
+    if (source.includes('const hub = new Hub();')) {
+      source = replaceOnce(source, /const hub = new Hub\(\);/,
+        'const hub = new Hub({ sweep: runtime.setInterval, clearSweep: runtime.clearInterval });');
+    } else {
+      source = replaceOnce(source, /const hub = new Hub\(\{ checkpoints \}\);/,
+        'const hub = new Hub({ checkpoints, sweep: runtime.setInterval, clearSweep: runtime.clearInterval });');
+    }
   }
   if (id === 'maze-roll') {
     source = replaceOnce(source, /const hub = new Hub\(\);/,
