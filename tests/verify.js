@@ -245,20 +245,20 @@ for (const game of config.games) {
     assert.ok(chipCategories.includes(category), `${game.id} 的分類 ${category} 沒有對應篩選鈕`);
   }
 }
-const allowedTags = new Set(['記憶', '邏輯', '數字', '消除', '畫畫', '派對', '策略', '3D', '棋類', '卡牌', '反應', '闖關', '閃避', '動作', '射擊', '運動', '三段 AI',
+const allowedTags = new Set(['記憶', '邏輯', '數字', '消除', '畫畫', '派對', '策略', '3D', '棋類', '卡牌', '反應', '闖關', '閃避', '動作', '射擊', '運動',
   '幼幼班', '單機', '電腦對戰', '線上多人', '線上雙人', '觀戰']);
 /* 線上固定只能兩個人的遊戲（各遊戲 repo 的規劃書／README 寫明 2 人）寫「線上雙人」，其餘寫「線上多人」 */
 const twoPlayerOnly = new Set(['flip-match', 'stair-kids', 'pool-duel', 'reversi', 'curling-duel']);
 /* 純單機遊戲（沒有線上、電腦對手與觀戰） */
 const soloOnly = new Set(['domino-push', 'pipe-connect', 'trace-kids', 'dice-stamp', 'fruit-slice', 'comet-crash']);
 const kidsGames = new Set(['fruit-link', 'stair-kids', 'bomb-squad',
-  'pool-duel', 'reversi', 'amaze-go', 'maze-roll', 'house-stack', 'snake-3d', 'domino-push', 'guess-ab', 'angel-strategy', 'pipe-connect', 'trace-kids', 'schulte-table', 'dot-garden', 'dice-stamp', 'fruit-slice', 'comet-crash']);
-const featureTags = ['幼幼班', '單機', '電腦對戰', '三段 AI', '線上雙人', '線上多人', '觀戰'];
+  'pool-duel', 'reversi', 'amaze-go', 'maze-roll', 'house-stack', 'snake-3d', 'domino-push', 'guess-ab', 'angel-strategy', 'pipe-connect', 'trace-kids', 'schulte-table', 'dot-garden', 'dice-stamp', 'fruit-slice', 'comet-crash', 'checkers-3d']);
+const featureTags = ['幼幼班', '單機', '電腦對戰', '線上雙人', '線上多人', '觀戰'];
 const tagTranslations = {
   記憶: 'Memory', 邏輯: 'Logic', 數字: 'Numbers', 消除: 'Matching', 畫畫: 'Drawing', 派對: 'Party',
   策略: 'Strategy', '3D': '3D', 棋類: 'Board Game', 卡牌: 'Cards', 反應: 'Reflex', 闖關: 'Levels',
   閃避: 'Dodging', 動作: 'Action', 射擊: 'Shooting', 運動: 'Sports', 幼幼班: 'Little Kids', 單機: 'Solo',
-  電腦對戰: 'vs Computer', '三段 AI': 'Three AI Levels', 線上多人: 'Online Multiplayer', 線上雙人: 'Online 2-Player', 觀戰: 'Spectate',
+  電腦對戰: 'vs Computer', 線上多人: 'Online Multiplayer', 線上雙人: 'Online 2-Player', 觀戰: 'Spectate',
 };
 for (const game of config.games) {
   assert.equal(game.tags.includes('線上雙人'), twoPlayerOnly.has(game.id), `${game.id} 的人數標籤要寫${twoPlayerOnly.has(game.id) ? '線上雙人' : '線上多人'}`);
@@ -266,7 +266,7 @@ for (const game of config.games) {
   assert.equal(game.tags.includes('線上多人'), game.id !== 'sudoku' && !twoPlayerOnly.has(game.id) && !soloOnly.has(game.id), `${game.id} 的多人標籤要符合實際模式`);
   assert.equal(game.tags.includes('幼幼班'), kidsGames.has(game.id), `${game.id} 的幼幼班標籤要符合實際難度`);
   assert.ok(game.tags.includes('單機'), `${game.id} 要標示單機模式`);
-  assert.equal(game.tags.includes('電腦對戰'), !['sudoku', 'fruit-link', 'draw-guess', 'curling-duel', 'guess-ab', 'angel-strategy', 'schulte-table', 'dot-garden'].includes(game.id) && !soloOnly.has(game.id), `${game.id} 的電腦對戰標籤要符合實際功能`);
+  assert.equal(game.tags.includes('電腦對戰'), !['sudoku', 'fruit-link', 'draw-guess', 'guess-ab', 'angel-strategy', 'schulte-table', 'dot-garden'].includes(game.id) && !soloOnly.has(game.id), `${game.id} 的電腦對戰標籤要符合實際功能`);
   assert.equal(game.tags.includes('觀戰'), game.id !== 'flip-match' && !soloOnly.has(game.id), `${game.id} 的觀戰標籤要符合實際功能`);
   const gameplayTags = game.tags.filter((tag) => !featureTags.includes(tag));
   assert.equal(gameplayTags.length, 2, `${game.id} 的玩法特色標籤數量要符合分類`);

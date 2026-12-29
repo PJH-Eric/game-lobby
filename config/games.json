@@ -551,7 +551,7 @@
       "launchUrl": "https://pjh-eric.github.io/pool-duel/",
       "localPort": 3160,
       "projectFolder": "pool-duel",
-      "badge": "滾球",
+      "badge": "進袋",
       "i18n": {
         "en": {
           "title": "Pool Duel",
@@ -575,7 +575,7 @@
             "Invite Link"
           ],
           "controls": "Drag on the table to aim and pull the power bar, then press Shoot; open the cue-ball panel to add spin",
-          "badge": "Roll"
+          "badge": "Pocket It"
         },
         "zh-Hans": {
           "title": "撞球对决",
@@ -599,7 +599,7 @@
             "邀请连结"
           ],
           "controls": "在桌面拖曳瞄准、拉力度条，按「击球」出杆；击球点可展开调旋转",
-          "badge": "滚球"
+          "badge": "进袋"
         }
       },
       "iconUrl": "https://pjh-eric.github.io/pool-duel/favicon-96.png",
@@ -624,7 +624,7 @@
         "運動",
         "策略",
         "單機",
-        "三段 AI",
+        "電腦對戰",
         "線上雙人",
         "觀戰"
       ],
@@ -651,7 +651,7 @@
             "Sports",
             "Strategy",
             "Solo",
-            "Three AI Levels",
+            "vs Computer",
             "Online 2-Player",
             "Spectate"
           ],
@@ -675,7 +675,7 @@
             "运动",
             "策略",
             "单机",
-            "三段 AI",
+            "电脑对战",
             "线上双人",
             "观战"
           ],
@@ -725,7 +725,7 @@
       "launchUrl": "https://pjh-eric.github.io/reversi/",
       "localPort": 3180,
       "projectFolder": "reversi",
-      "badge": "滾球",
+      "badge": "翻盤",
       "i18n": {
         "en": {
           "title": "Reversi",
@@ -749,7 +749,7 @@
             "Invite Link"
           ],
           "controls": "Tap a hint dot to place a piece (on touch, the first tap previews and the second confirms); arrow keys plus Enter work too",
-          "badge": "Roll"
+          "badge": "Comeback"
         },
         "zh-Hans": {
           "title": "黑白棋",
@@ -773,7 +773,7 @@
             "邀请连结"
           ],
           "controls": "点棋盘上的提示点落子（触控第一次预览、再点一次确认），方向键加 Enter 也可以",
-          "badge": "滚球"
+          "badge": "翻盘"
         }
       },
       "iconUrl": "https://pjh-eric.github.io/reversi/favicon-96.png",
@@ -1278,7 +1278,7 @@
       "launchUrl": "https://pjh-eric.github.io/angel-strategy/",
       "localPort": 3110,
       "projectFolder": "angel-strategy",
-      "badge": "新遊戲",
+      "badge": "燒腦",
       "i18n": {
         "en": {
           "title": "Angel Strategy",
@@ -1300,7 +1300,7 @@
             "Spectate"
           ],
           "controls": "Tap numbers and operators or type on the keyboard; online, bid with the slider and tap cards to play",
-          "badge": "New"
+          "badge": "Brain Burner"
         },
         "zh-Hans": {
           "title": "天使的策略",
@@ -1322,7 +1322,7 @@
             "线上观战"
           ],
           "controls": "点数字与运算键作答，或用键盘输入；在线用滑杆出价、点牌出手",
-          "badge": "新游戏"
+          "badge": "烧脑"
         }
       },
       "iconUrl": "https://pjh-eric.github.io/angel-strategy/favicon-96.png",
@@ -1352,7 +1352,7 @@
       "launchUrl": "https://pjh-eric.github.io/pipe-connect/",
       "localPort": 3230,
       "projectFolder": "pipe-connect",
-      "badge": "新遊戲",
+      "badge": "接水",
       "i18n": {
         "en": {
           "title": "Pipe Connect",
@@ -1370,7 +1370,7 @@
             "Daily Challenge"
           ],
           "controls": "Tap a pipe to turn it 90°, drag to orbit, pinch or scroll to zoom",
-          "badge": "New"
+          "badge": "Water Flow"
         },
         "zh-Hans": {
           "title": "水管接通",
@@ -1388,7 +1388,7 @@
             "每日挑战"
           ],
           "controls": "点水管旋转 90 度，拖动转视角、两指或滚轮缩放",
-          "badge": "新游戏"
+          "badge": "接水"
         }
       },
       "iconUrl": "https://pjh-eric.github.io/pipe-connect/favicon-96.png",
@@ -1646,6 +1646,7 @@
       "tags": [
         "棋類",
         "3D",
+        "幼幼班",
         "單機",
         "電腦對戰",
         "線上多人",
@@ -1671,6 +1672,7 @@
           "tags": [
             "Board Game",
             "3D",
+            "Little Kids",
             "Solo",
             "vs Computer",
             "Online Multiplayer",
@@ -1693,6 +1695,7 @@
           "tags": [
             "棋类",
             "3D",
+            "幼儿班",
             "单机",
             "电脑对战",
             "线上多人",
@@ -1739,7 +1742,7 @@
       "launchUrl": "https://pjh-eric.github.io/dice-stamp/",
       "localPort": 3140,
       "projectFolder": "dice-stamp",
-      "badge": "闖關",
+      "badge": "新遊戲",
       "i18n": {
         "en": {
           "title": "Dice Stamp",
@@ -1759,7 +1762,7 @@
             "Hints & Unlimited Undo"
           ],
           "controls": "Swipe, tap a neighboring square or use the pad; arrow keys or WASD on a computer",
-          "badge": "Levels"
+          "badge": "New"
         },
         "zh-Hans": {
           "title": "骰子盖印章",
@@ -1779,7 +1782,7 @@
             "提示与无限撤销"
           ],
           "controls": "滑动、点相邻格子或用方向舵；电脑用方向键或 WASD",
-          "badge": "闯关"
+          "badge": "新游戏"
         }
       },
       "iconUrl": "https://pjh-eric.github.io/dice-stamp/favicon-96.png",
@@ -1878,7 +1881,7 @@
       "launchUrl": "https://pjh-eric.github.io/comet-crash/",
       "localPort": 3270,
       "projectFolder": "comet-crash",
-      "badge": "3D 地球",
+      "badge": "新遊戲",
       "i18n": {
         "en": {
           "title": "Comet Crash",
@@ -1896,7 +1899,7 @@
             "Little Ones"
           ],
           "controls": "Tap to fire, drag to spin the globe, pinch or scroll to zoom",
-          "badge": "3D Earth"
+          "badge": "New"
         },
         "zh-Hans": {
           "title": "陨石撞地球",
@@ -1914,7 +1917,7 @@
             "幼幼班"
           ],
           "controls": "点一下发射，拖动转动地球，双指或滚轮缩放",
-          "badge": "3D 地球"
+          "badge": "新游戏"
         }
       },
       "iconUrl": "https://pjh-eric.github.io/comet-crash/favicon-96.png",
