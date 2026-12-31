@@ -19,7 +19,7 @@ const configPath = path.join(root, 'config', 'games.json');
 const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
 
 assert.equal(config.version, 1);
-assert.equal(config.games.length, 25);
+assert.equal(config.games.length, 24);
 const cometCrash = config.games.find((game) => game.id === 'comet-crash');
 assert.ok(cometCrash, '清單要包含隕石撞地球');
 assert.equal(cometCrash.icon, 'comet');
@@ -67,6 +67,7 @@ assert.ok(!dominoPush.modes.some((mode) => /線上|電腦|AI/.test(mode)), '推�
 assert.equal(new Set(config.games.map((game) => game.id)).size, config.games.length);
 assert.ok(config.games.some((game) => game.id === config.featuredGameId));
 assert.ok(!config.games.some((game) => game.id === 'chinese-checkers'), '大廳不列出跳棋小島');
+assert.ok(!config.games.some((game) => game.id === 'checkers-3d'), '大廳不列出 3D 跳棋');
 assert.ok(!config.games.some((game) => game.id === 'heart-attack'), '大廳不列出海島心臟病');
 assert.ok(!config.games.some((game) => game.id === 'richman'), '大廳暫不列出寶島大富翁');
 const drawGuess = config.games.find((game) => game.id === 'draw-guess');
@@ -252,7 +253,7 @@ const twoPlayerOnly = new Set(['flip-match', 'stair-kids', 'pool-duel', 'reversi
 /* 純單機遊戲（沒有線上、電腦對手與觀戰） */
 const soloOnly = new Set(['domino-push', 'pipe-connect', 'trace-kids', 'dice-stamp', 'fruit-slice', 'comet-crash']);
 const kidsGames = new Set(['fruit-link', 'stair-kids', 'bomb-squad',
-  'pool-duel', 'reversi', 'amaze-go', 'maze-roll', 'house-stack', 'snake-3d', 'domino-push', 'guess-ab', 'angel-strategy', 'pipe-connect', 'trace-kids', 'schulte-table', 'dot-garden', 'dice-stamp', 'fruit-slice', 'comet-crash', 'checkers-3d']);
+  'pool-duel', 'reversi', 'amaze-go', 'maze-roll', 'house-stack', 'snake-3d', 'domino-push', 'guess-ab', 'angel-strategy', 'pipe-connect', 'trace-kids', 'schulte-table', 'dot-garden', 'dice-stamp', 'fruit-slice', 'comet-crash']);
 const featureTags = ['幼幼班', '單機', '電腦對戰', '線上雙人', '線上多人', '觀戰'];
 const tagTranslations = {
   記憶: 'Memory', 邏輯: 'Logic', 數字: 'Numbers', 消除: 'Matching', 畫畫: 'Drawing', 派對: 'Party',
