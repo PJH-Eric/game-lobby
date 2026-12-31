@@ -19,7 +19,11 @@ const configPath = path.join(root, 'config', 'games.json');
 const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
 
 assert.equal(config.version, 1);
-assert.equal(config.games.length, 24);
+assert.equal(config.games.length, 25);
+const paintTurf = config.games.find((game) => game.id === 'paint-turf');
+assert.ok(paintTurf, '清單要包含顏料搶地盤');
+assert.equal(paintTurf.icon, 'paint');
+assert.ok(paintTurf.modes.includes('線上房間') && paintTurf.modes.includes('三段 AI'), '顏料搶地盤有電腦對戰與線上房間');
 const cometCrash = config.games.find((game) => game.id === 'comet-crash');
 assert.ok(cometCrash, '清單要包含隕石撞地球');
 assert.equal(cometCrash.icon, 'comet');

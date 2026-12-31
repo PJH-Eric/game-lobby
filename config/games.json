@@ -1841,6 +1841,87 @@
       },
       "iconUrl": "https://pjh-eric.github.io/comet-crash/favicon-96.png",
       "imageUrl": "https://pjh-eric.github.io/comet-crash/assets/images/cover.webp"
+    },
+    {
+      "id": "paint-turf",
+      "publishedAt": "2026-12-31",
+      "title": "顏料搶地盤",
+      "eyebrow": "塗色對戰",
+      "description": "操控黏土小怪獸在沒有邊界的畫布上邊走邊塗色，善用油漆炸彈、滾筒衝刺與冰凍道具，和隊友一起搶下最多地盤！",
+      "icon": "paint",
+      "accent": "peach",
+      "category": "action",
+      "tags": [
+        "動作",
+        "策略",
+        "單機",
+        "電腦對戰",
+        "線上多人",
+        "觀戰"
+      ],
+      "modes": [
+        "單人對電腦",
+        "三段 AI",
+        "1v1 到 4v4",
+        "線上房間",
+        "觀戰",
+        "邀請連結"
+      ],
+      "controls": "手指或滑鼠拖曳畫面任何地方移動，方向鍵／WASD 也可以；空白鍵或右下按鈕使用道具",
+      "launchUrl": "https://pjh-eric.github.io/paint-turf/",
+      "localPort": 3280,
+      "projectFolder": "paint-turf",
+      "badge": "潑漆",
+      "i18n": {
+        "en": {
+          "title": "Paint Turf",
+          "eyebrow": "Painting Battle",
+          "description": "Steer a clay monster across an endless canvas, painting as you go. Use paint bombs, roller dashes and freezes to claim the most ground with your team!",
+          "tags": [
+            "Action",
+            "Strategy",
+            "Solo",
+            "vs Computer",
+            "Online Multiplayer",
+            "Spectate"
+          ],
+          "modes": [
+            "Play vs Computer",
+            "Three AI Levels",
+            "1v1 to 4v4",
+            "Online Room",
+            "Spectate",
+            "Invite Link"
+          ],
+          "controls": "Drag anywhere with a finger or mouse to move, or use arrow keys / WASD; press Space or the lower-right button to use an item",
+          "badge": "Splat"
+        },
+        "zh-Hans": {
+          "title": "颜料抢地盘",
+          "eyebrow": "涂色对战",
+          "description": "操控黏土小怪兽在没有边界的画布上边走边涂色，善用油漆炸弹、滚筒冲刺与冰冻道具，和队友一起抢下最多地盘！",
+          "tags": [
+            "动作",
+            "策略",
+            "单机",
+            "电脑对战",
+            "线上多人",
+            "观战"
+          ],
+          "modes": [
+            "单人对电脑",
+            "三段 AI",
+            "1v1 到 4v4",
+            "线上房间",
+            "观战",
+            "邀请连结"
+          ],
+          "controls": "手指或鼠标拖动画面任何地方移动，方向键／WASD 也可以；空格键或右下按钮使用道具",
+          "badge": "泼漆"
+        }
+      },
+      "iconUrl": "https://pjh-eric.github.io/paint-turf/favicon-96.png",
+      "imageUrl": "https://pjh-eric.github.io/paint-turf/assets/images/cover.webp"
     }
   ],
   "i18n": {
