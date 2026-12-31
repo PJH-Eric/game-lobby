@@ -1847,7 +1847,7 @@
       "publishedAt": "2026-12-31",
       "title": "顏料搶地盤",
       "eyebrow": "塗色對戰",
-      "description": "操控黏土小怪獸在沒有邊界的畫布上邊走邊塗色，善用油漆炸彈、滾筒衝刺與冰凍道具，和隊友一起搶下最多地盤！",
+      "description": "操控黏土小怪獸在沒有邊界的畫布上邊走邊塗色，善用油漆炸彈、換色彈與空襲等 8 種道具，最多 4 隊 16 人一起搶地盤！",
       "icon": "paint",
       "accent": "peach",
       "category": "action",
@@ -1862,7 +1862,7 @@
       "modes": [
         "單人對電腦",
         "三段 AI",
-        "1v1 到 4v4",
+        "2 到 4 隊・最多 16 人",
         "線上房間",
         "觀戰",
         "邀請連結"
@@ -1876,7 +1876,7 @@
         "en": {
           "title": "Paint Turf",
           "eyebrow": "Painting Battle",
-          "description": "Steer a clay monster across an endless canvas, painting as you go. Use paint bombs, roller dashes and freezes to claim the most ground with your team!",
+          "description": "Steer a clay monster across an endless canvas, painting as you go. Use 8 items such as paint bombs, colour shots and air drops. Up to 4 teams and 16 players fight for ground!",
           "tags": [
             "Action",
             "Strategy",
@@ -1888,7 +1888,7 @@
           "modes": [
             "Play vs Computer",
             "Three AI Levels",
-            "1v1 to 4v4",
+            "2–4 Teams, up to 16",
             "Online Room",
             "Spectate",
             "Invite Link"
@@ -1899,7 +1899,7 @@
         "zh-Hans": {
           "title": "颜料抢地盘",
           "eyebrow": "涂色对战",
-          "description": "操控黏土小怪兽在没有边界的画布上边走边涂色，善用油漆炸弹、滚筒冲刺与冰冻道具，和队友一起抢下最多地盘！",
+          "description": "操控黏土小怪兽在没有边界的画布上边走边涂色，善用油漆炸弹、换色弹与空袭等 8 种道具，最多 4 队 16 人一起抢地盘！",
           "tags": [
             "动作",
             "策略",
@@ -1911,7 +1911,7 @@
           "modes": [
             "单人对电脑",
             "三段 AI",
-            "1v1 到 4v4",
+            "2 到 4 队・最多 16 人",
             "线上房间",
             "观战",
             "邀请连结"
